@@ -15,6 +15,10 @@
   },
   "urls": [
     "http://localhost:8080/index.html",
-    "http://localhost:8080/privacy.html"
+    "http://localhost:8080/privacy.html",
+    "http://localhost:8080/kk/index.html",
+    "http://localhost:8080/kk/privacy.html",
+    "http://localhost:8080/en/index.html",
+    "http://localhost:8080/en/privacy.html"
   ]
 }

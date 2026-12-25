@@ -9,9 +9,12 @@ An **educational project**: a fast, accessible static website for a **fictional*
 
 > ⚠️ **FreshFold is not a real business.** Every page carries a demo banner, is excluded from search engines, and has no working contact channels. CI enforces this. See [docs/04](docs/04-deployment-and-operations.md) for how a real business could adapt it.
 
+**Languages:** Russian (default) · [Қазақша](https://mirassio.github.io/freshfold-laundry/kk/) · [English](https://mirassio.github.io/freshfold-laundry/en/)
+
 ## Quick start
 ```bash
 npm ci
+npm run build        # regenerate site/ from src/ (templates + translations)
 npm run serve        # http://localhost:8080
 npm test             # HTML validation + requirement tests
 npm run test:a11y    # WCAG 2 AA scan (with the server running)
@@ -30,7 +33,7 @@ npm run test:a11y    # WCAG 2 AA scan (with the server running)
 | Security policy | [SECURITY.md](SECURITY.md) |
 
 ## Tech
-Plain HTML, CSS and JavaScript, with no build step and no external requests. CI runs on GitHub Actions: html-validate, `node:test` and pa11y-ci (axe + HTML_CodeSniffer).
+Plain HTML, CSS and JavaScript with no external requests. The three language versions are generated from shared templates by a zero-dependency Node script (`scripts/build.mjs`), and the output is committed. Edit `src/`, never the generated pages. CI runs on GitHub Actions: html-validate, `node:test` and pa11y-ci (axe + HTML_CodeSniffer).
 
 ## License
 Code: MIT (see [LICENSE](LICENSE)). Business content and branding belong to the business owner.

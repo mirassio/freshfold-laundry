@@ -80,24 +80,19 @@
     });
 
     if (invalid.length) {
-      errorBox.textContent = 'Please check the highlighted fields' +
-        (val('consent') ? '' : ' and tick the consent box') + '.';
+      errorBox.textContent = val('consent') ? form.dataset.error : form.dataset.errorConsent;
       errorBox.hidden = false;
       invalid[0].focus();
       return;
     }
     errorBox.hidden = true;
 
-    var lines = [
-      'Hello FreshFold! I would like to book a pickup.',
-      'Name: ' + clean(val('name')),
-      'Phone: ' + clean(val('phone')),
-      'Address: ' + clean(val('address')),
-      'Service: ' + clean(val('service')),
-      'Turnaround: ' + clean(val('speed'))
-    ];
-    if (clean(val('date'))) lines.push('Pickup date: ' + clean(val('date')));
-    if (clean(val('notes'))) lines.push('Notes: ' + clean(val('notes')));
+    // Message text comes from data attributes, so each language page builds its own message.
+    var lines = [form.dataset.greeting];
+    ['name', 'phone', 'address', 'service', 'speed', 'date', 'notes'].forEach(function (name) {
+      var value = clean(val(name));
+      if (value) lines.push(form.elements.namedItem(name).dataset.msg + ': ' + value);
+    });
 
     var preview = document.getElementById('order-preview');
     document.getElementById('order-preview-text').textContent = lines.join('\n');

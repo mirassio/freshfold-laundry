@@ -1,0 +1,28 @@
+{
+  "categories": [
+    { "id": "tops", "items": [
+      ["shirt", 1150], ["blouseSilk", 1800], ["tshirt", 950], ["sweater", 1300], ["hoodie", "2600-3500"],
+      ["blazer", 2000], ["blazerSilk", 2700], ["waistcoat", 1050], ["dress", 2200],
+      ["eveningDress", "3400-4800"], ["weddingDress", "9000-17500"]
+    ]},
+    { "id": "bottoms", "items": [
+      ["trousers", 1200], ["jeans", 1200], ["shorts", 950], ["skirt", 1450], ["skirtComplex", 2600]
+    ]},
+    { "id": "outer", "items": [
+      ["windbreaker", 2400], ["raincoat", 3100], ["jacket", 2900], ["jacketInsulated", 3400], ["leatherJacket", 6800],
+      ["downShort", 2900], ["downLong", 6200], ["woolCoat", 4700], ["sheepskin", "7000-13500"],
+      ["fauxFur", "4800-7000"], ["fur", "12000-17500"]
+    ]},
+    { "id": "suits", "items": [
+      ["suit2", 3200], ["suit3", 3900], ["tuxedo", 4000], ["tracksuit", 2800], ["skiSuit", 3500]
+    ]},
+    { "id": "home", "items": [
+      ["linen", 750], ["pillowDown", 3500], ["pillowSynth", 2100], ["duvetDown", "4000-5400"],
+      ["duvetSynth", "2100-3400"], ["throw", "2300-3500"], ["mattress", 4200], ["tulle", 1350],
+      ["towel", 750], ["bathrobe", 1000]
+    ]},
+    { "id": "acc", "items": [
+      ["hat", 950], ["tie", 750], ["stole", 1450], ["armchair", 2100], ["sofa", 4100], ["carSeats", 6400]
+    ]}
+  ]
+}
