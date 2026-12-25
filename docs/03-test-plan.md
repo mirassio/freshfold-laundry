@@ -27,7 +27,14 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-07 | Use the keyboard only (Tab / Shift+Tab / Enter) | All controls can be reached, the focus ring is visible, the skip link works |
 | TC-08 | Visit `/does-not-exist` | The styled 404 page appears |
 | TC-09 | DevTools → Application | No cookies or storage are set. Network shows only same-origin requests |
+| TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
 | TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
+
+## Results, release 1.1.0
+- html-validate: 0 errors
+- Unit tests: 13/13 passed
+- pa11y-ci: 2/2 URLs, 0 errors. The rotated hero ticket is excluded from the scan (`hideElements`), because axe cannot sample a rotated background. Its contrast (ink on orange, 5.7:1) is checked by unit test NFR-A11Y-2 instead
+- Manual (headless Chrome): TC-01 at 1440 px and 390 px with no horizontal overflow, TC-03, TC-04 (preview shows, no network requests), TC-06, TC-10 and TC-11 passed
 
 ## Results, release 1.0.0
 - html-validate: 0 errors

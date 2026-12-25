@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>FreshFold (demo) — Dry Cleaning &amp; Laundry student project</title>
-  <meta name="description" content="Professional dry cleaning, wash &amp; fold laundry, ironing, carpet and shoe care . A student web development project, not a real business.">
+  <meta name="description" content="Dry cleaning, laundry and pressing with pickup and delivery. A student web development project, not a real business.">
   <link rel="canonical" href="https://mirassio.github.io/freshfold-laundry/">
-  <meta property="og:title" content="FreshFold — Dry Cleaning &amp; Laundry">
-  <meta property="og:description" content="Free pickup and delivery. Clothes back clean in 48 hours, or 24 with express.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0b5d6b">
+  <meta name="theme-color" content="#62cadf">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -24,7 +22,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./" aria-label="FreshFold home">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0b5d6b"/><path d="M9 18c2.5-5 11.5-5 14 0" stroke="#bfe9e2" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="12" r="2.5" fill="#fff"/></svg>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9a3.5 3.5 0 1 1 3.5 3.5c-1.4 0-3.5.9-3.5 2.5v1L33 25c1.6 1.1.8 3.5-1.1 3.5H8.1c-1.9 0-2.7-2.4-1.1-3.5L20 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>FreshFold</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -39,7 +37,7 @@
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <a class="btn btn-primary btn-sm" href="#order">Order pickup</a>
+        <a class="btn btn-ink btn-sm" href="#order">Book a pickup</a>
       </nav>
     </div>
   </header>
@@ -48,110 +46,228 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Dry cleaning · Laundry · Ironing</p>
-          <h1 id="hero-title">Your clothes, cleaned and back at your door in 48 hours.</h1>
-          <p class="lead">We collect, clean, press and return everything from a work shirt to a winter coat. Pickup and delivery in the city are free on orders over 5,000&nbsp;₸.</p>
+          <h1 id="hero-title"><span>Bring it in Monday.</span> <span>Wear it Wednesday.</span></h1>
+          <p class="lead">Dry cleaning, laundry and pressing for clothes and home textiles. A courier collects from your door and brings everything back pressed and packed.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#order">Book a free pickup</a>
-            <a class="btn btn-ghost" href="#prices">See prices</a>
+            <a class="btn btn-ink" href="#order">Book a pickup</a>
+            <a class="btn btn-line" href="#prices">See prices</a>
           </div>
-          <ul class="hero-points">
-            <li>Express service in 24 hours</li>
-            <li>Gentle cleaning safe for most fabrics</li>
-            <li>Every item checked by hand</li>
-          </ul>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 360 320">
-            <rect x="40" y="30" width="280" height="260" rx="28" fill="#ffffff"/>
-            <path d="M180 70l-58 30 18 34 18-8v104h44V126l18 8 18-34z" fill="#0b5d6b"/>
-            <path d="M162 70c4 12 32 12 36 0" stroke="#bfe9e2" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <circle cx="96" cy="230" r="10" fill="#f2b84b"/>
-            <circle cx="270" cy="90" r="7" fill="#f2b84b"/>
-            <circle cx="282" cy="210" r="14" fill="#bfe9e2"/>
-            <circle cx="80" cy="96" r="18" fill="#bfe9e2"/>
-          </svg>
-        </div>
+
+        <aside class="ticket" aria-labelledby="ticket-title">
+          <p class="ticket-no">No. 0427</p>
+          <h2 id="ticket-title" class="ticket-title">Ready in</h2>
+          <dl class="ticket-tiers">
+            <div class="tier"><dt>2 days</dt><dd>Standard</dd></div>
+            <div class="tier"><dt>Same day</dt><dd>Express, +30%</dd></div>
+            <div class="tier"><dt>4 hours</dt><dd>Urgent, +100%</dd></div>
+          </dl>
+          <p class="ticket-foot">Courier delivery 600 ₸, free on orders from 10,000 ₸</p>
+        </aside>
       </div>
     </section>
 
     <section id="services" class="section" aria-labelledby="services-title">
       <div class="container">
-        <h2 id="services-title">Services</h2>
-        <p class="section-intro">Everything your wardrobe and home need, under one roof.</p>
-        <ul class="card-grid">
-          <li class="card"><h3>Dry cleaning</h3><p>Suits, coats, dresses and delicate fabrics, cleaned with low-odour solvents and finished by hand.</p></li>
-          <li class="card"><h3>Wash &amp; fold</h3><p>Everyday laundry, washed, dried and folded, charged by weight. You can ask for a particular detergent.</p></li>
-          <li class="card"><h3>Ironing &amp; pressing</h3><p>Crisp shirts and trousers, returned on hangers or folded.</p></li>
-          <li class="card"><h3>Carpets &amp; rugs</h3><p>Deep cleaning that removes stains and odours. We collect and return the rug.</p></li>
-          <li class="card"><h3>Shoes &amp; bags</h3><p>Cleaning and restoration for leather, suede and sneakers.</p></li>
-          <li class="card"><h3>Leather &amp; fur</h3><p>Specialist care for leather jackets, sheepskin and fur coats.</p></li>
-          <li class="card"><h3>Curtains &amp; bedding</h3><p>Curtains, duvets, pillows and blankets, cleaned and sanitised.</p></li>
-          <li class="card"><h3>Repairs &amp; alterations</h3><p>Hems, zips and buttons, fixed while your item is with us.</p></li>
+        <h2 id="services-title">What we clean</h2>
+        <p class="section-intro">Everyday clothes, special-occasion pieces and the bulky things that don't fit in a home machine.</p>
+        <ul class="services">
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            <div><h3>Dry cleaning</h3><p>Suits, coats, evening and wedding dresses, workwear and uniforms.</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 14l5 24h24l5-24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 19c3-3 5-3 8 0s5 3 8 0 5-3 8 0 5 3 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <div><h3>Laundry</h3><p>Washed, dried and folded. Bed linen is charged by the kilo.</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34h32c0-9-6-16-16-16h-4c-1-4-4-6-8-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="28" r="2" fill="currentColor"/></svg>
+            <div><h3>Pressing and steaming</h3><p>Pressed by hand or on a steam mannequin, with no shine marks or scorching.</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9L41 38H7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+            <div><h3>Stain removal</h3><p>Wine, coffee, fruit, chewing gum and old marks, treated before cleaning.</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            <div><h3>Home textiles</h3><p>Duvets, pillows, throws, curtains, tulle and sofa covers.</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14a4 4 0 1 1 4 4c-2 0-4 1-4 3v1l16 10c2 1 1 4-1 4H9c-2 0-3-3-1-4l16-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><h3>Pickup and delivery</h3><p>To your home or office. Items come back on hangers, in sealed bags.</p></div>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section id="prices" class="section section-alt" aria-labelledby="prices-title">
+    <section id="prices" class="section section-rinse" aria-labelledby="prices-title">
       <div class="container">
         <h2 id="prices-title">Prices</h2>
-        <p class="section-intro">Prices are in tenge (₸). We confirm the final price when we inspect your items, before any work starts.</p>
-        <div class="price-grid">
-          <table class="price-table">
-            <caption>Clothing</caption>
-            <thead><tr><th scope="col">Item</th><th scope="col">From</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Shirt / blouse</th><td>1,500 ₸</td></tr>
-              <tr><th scope="row">Trousers / skirt</th><td>2,000 ₸</td></tr>
-              <tr><th scope="row">Two-piece suit</th><td>5,500 ₸</td></tr>
-              <tr><th scope="row">Dress</th><td>4,000 ₸</td></tr>
-              <tr><th scope="row">Coat / down jacket</th><td>6,500 ₸</td></tr>
-            </tbody>
-          </table>
-          <table class="price-table">
-            <caption>Laundry &amp; home</caption>
-            <thead><tr><th scope="col">Item</th><th scope="col">From</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Wash &amp; fold (per kg)</th><td>900 ₸</td></tr>
-              <tr><th scope="row">Bedding set</th><td>3,000 ₸</td></tr>
-              <tr><th scope="row">Duvet</th><td>5,000 ₸</td></tr>
-              <tr><th scope="row">Curtains (per m²)</th><td>1,200 ₸</td></tr>
-              <tr><th scope="row">Carpet (per m²)</th><td>1,800 ₸</td></tr>
-            </tbody>
-          </table>
-          <table class="price-table">
-            <caption>Extras</caption>
-            <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Pickup &amp; delivery</th><td>Free over 5,000 ₸</td></tr>
-              <tr><th scope="row">Express (24 h)</th><td>+50%</td></tr>
-              <tr><th scope="row">Stain treatment</th><td>from 800 ₸</td></tr>
-              <tr><th scope="row">Shoe cleaning (pair)</th><td>from 3,500 ₸</td></tr>
-              <tr><th scope="row">Zip replacement</th><td>from 2,500 ₸</td></tr>
-            </tbody>
-          </table>
+        <p class="section-intro">Prices are for one item, in tenge, for private customers. We confirm the final price when we inspect your things, before any work starts.</p>
+
+        <div class="price-board">
+          <div class="tablist" role="tablist" aria-label="Price categories">
+            <button type="button" role="tab" id="tab-tops" aria-controls="panel-tops" aria-selected="true">Tops</button>
+            <button type="button" role="tab" id="tab-bottoms" aria-controls="panel-bottoms" aria-selected="false" tabindex="-1">Trousers and skirts</button>
+            <button type="button" role="tab" id="tab-outer" aria-controls="panel-outer" aria-selected="false" tabindex="-1">Outerwear</button>
+            <button type="button" role="tab" id="tab-suits" aria-controls="panel-suits" aria-selected="false" tabindex="-1">Suits</button>
+            <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="false" tabindex="-1">Home textiles</button>
+            <button type="button" role="tab" id="tab-acc" aria-controls="panel-acc" aria-selected="false" tabindex="-1">Accessories</button>
+          </div>
+
+          <div class="panels">
+            <div class="panel" id="panel-tops" role="tabpanel" aria-labelledby="tab-tops">
+              <table class="price-table">
+                <caption>Tops</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Shirt or blouse</th><td>1,150 ₸</td></tr>
+                  <tr><th scope="row">Blouse in silk or linen</th><td>1,800 ₸</td></tr>
+                  <tr><th scope="row">T-shirt, polo or top</th><td>950 ₸</td></tr>
+                  <tr><th scope="row">Sweater or cardigan</th><td>1,300 ₸</td></tr>
+                  <tr><th scope="row">Hoodie</th><td>2,600–3,500 ₸</td></tr>
+                  <tr><th scope="row">Blazer</th><td>2,000 ₸</td></tr>
+                  <tr><th scope="row">Blazer in silk or linen</th><td>2,700 ₸</td></tr>
+                  <tr><th scope="row">Waistcoat</th><td>1,050 ₸</td></tr>
+                  <tr><th scope="row">Dress</th><td>2,200 ₸</td></tr>
+                  <tr><th scope="row">Evening dress</th><td>3,400–4,800 ₸</td></tr>
+                  <tr><th scope="row">Wedding dress</th><td>9,000–17,500 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel" id="panel-bottoms" role="tabpanel" aria-labelledby="tab-bottoms">
+              <table class="price-table">
+                <caption>Trousers and skirts</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Trousers</th><td>1,200 ₸</td></tr>
+                  <tr><th scope="row">Jeans</th><td>1,200 ₸</td></tr>
+                  <tr><th scope="row">Shorts or capris</th><td>950 ₸</td></tr>
+                  <tr><th scope="row">Skirt</th><td>1,450 ₸</td></tr>
+                  <tr><th scope="row">Pleated, silk or long skirt</th><td>2,600 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel" id="panel-outer" role="tabpanel" aria-labelledby="tab-outer">
+              <table class="price-table">
+                <caption>Outerwear</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Windbreaker</th><td>2,400 ₸</td></tr>
+                  <tr><th scope="row">Raincoat</th><td>3,100 ₸</td></tr>
+                  <tr><th scope="row">Jacket</th><td>2,900 ₸</td></tr>
+                  <tr><th scope="row">Insulated jacket</th><td>3,400 ₸</td></tr>
+                  <tr><th scope="row">Leather jacket</th><td>6,800 ₸</td></tr>
+                  <tr><th scope="row">Short down jacket</th><td>2,900 ₸</td></tr>
+                  <tr><th scope="row">Long down coat</th><td>6,200 ₸</td></tr>
+                  <tr><th scope="row">Wool coat</th><td>4,700 ₸</td></tr>
+                  <tr><th scope="row">Sheepskin coat</th><td>7,000–13,500 ₸</td></tr>
+                  <tr><th scope="row">Faux fur coat</th><td>4,800–7,000 ₸</td></tr>
+                  <tr><th scope="row">Fur coat</th><td>12,000–17,500 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel" id="panel-suits" role="tabpanel" aria-labelledby="tab-suits">
+              <table class="price-table">
+                <caption>Suits</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Two-piece suit</th><td>3,200 ₸</td></tr>
+                  <tr><th scope="row">Three-piece suit</th><td>3,900 ₸</td></tr>
+                  <tr><th scope="row">Tuxedo</th><td>4,000 ₸</td></tr>
+                  <tr><th scope="row">Tracksuit</th><td>2,800 ₸</td></tr>
+                  <tr><th scope="row">Ski suit or overalls</th><td>3,500 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+              <table class="price-table">
+                <caption>Home textiles</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Cotton bed linen, per kg</th><td>750 ₸</td></tr>
+                  <tr><th scope="row">Down pillow</th><td>3,500 ₸</td></tr>
+                  <tr><th scope="row">Synthetic pillow</th><td>2,100 ₸</td></tr>
+                  <tr><th scope="row">Down duvet, single or double</th><td>4,000–5,400 ₸</td></tr>
+                  <tr><th scope="row">Synthetic duvet, single or double</th><td>2,100–3,400 ₸</td></tr>
+                  <tr><th scope="row">Throw, single or double</th><td>2,300–3,500 ₸</td></tr>
+                  <tr><th scope="row">Mattress protector</th><td>4,200 ₸</td></tr>
+                  <tr><th scope="row">Tulle curtain</th><td>1,350 ₸</td></tr>
+                  <tr><th scope="row">Towel</th><td>750 ₸</td></tr>
+                  <tr><th scope="row">Bathrobe</th><td>1,000 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel" id="panel-acc" role="tabpanel" aria-labelledby="tab-acc">
+              <table class="price-table">
+                <caption>Accessories and covers</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Hat or cap</th><td>950 ₸</td></tr>
+                  <tr><th scope="row">Tie, bow tie or scarf</th><td>750 ₸</td></tr>
+                  <tr><th scope="row">Stole</th><td>1,450 ₸</td></tr>
+                  <tr><th scope="row">Armchair cover</th><td>2,100 ₸</td></tr>
+                  <tr><th scope="row">Sofa cover</th><td>4,100 ₸</td></tr>
+                  <tr><th scope="row">Car seat covers, full set</th><td>6,400 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="modifiers">
+            <h3>Adjustments</h3>
+            <p class="modifiers-intro">Added to or taken off the item price.</p>
+            <ul>
+              <li><span>Children's clothes</span><b class="down">−40%</b></li>
+              <li><span>Pressing only, no cleaning</span><b class="down">−30%</b></li>
+              <li><span>Laundry instead of dry cleaning</span><b class="down">−20%</b></li>
+              <li><span>Delicate fabrics</span><b class="up">+20%</b></li>
+              <li><span>Heavily soiled</span><b class="up">+30%</b></li>
+              <li><span>Express, ready the same day</span><b class="up">+30%</b></li>
+              <li><span>Urgent, ready in 4 hours</span><b class="up">+100%</b></li>
+              <li><span>Stain treatment</span><b>from 450 ₸</b></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="how" class="section" aria-labelledby="how-title">
+    <section id="why" class="section" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title">Why people trust us with their clothes</h2>
+        <div class="reasons">
+          <div class="reason"><h3>Experienced staff</h3><p>Everyone at the counter and in the workshop has years of garment care behind them.</p></div>
+          <div class="reason"><h3>European care standards</h3><p>We follow the cleaning programmes and fabric rules used by professional cleaners across Europe.</p></div>
+          <div class="reason"><h3>Italian-made machines</h3><p>Our cleaning and finishing equipment is built for delicate fabrics and gentle solvents.</p></div>
+        </div>
+        <ul class="ticks">
+          <li>Cleaning removes allergens as well as visible dirt.</li>
+          <li>Our products are safe for children and pets.</li>
+          <li>Clothes come back smelling clean, not of chemicals.</li>
+          <li>Garments are pressed by hand or shaped on a steam mannequin.</li>
+          <li>Everything is packed in sealed bags, so it arrives as it left us.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section section-rinse" aria-labelledby="how-title">
       <div class="container">
         <h2 id="how-title">How it works</h2>
         <ol class="steps">
-          <li><h3>Book</h3><p>Send us your order through the form below.</p></li>
-          <li><h3>We collect</h3><p>A courier picks up your items at the time you choose.</p></li>
-          <li><h3>We clean</h3><p>We inspect, clean and press every item.</p></li>
-          <li><h3>We deliver</h3><p>Your clothes come back fresh and folded, or on hangers.</p></li>
+          <li><h3>Book</h3><p>Send your order through the form below.</p></li>
+          <li><h3>We collect</h3><p>A courier picks up your things at the time you choose and gives you a ticket.</p></li>
+          <li><h3>We clean</h3><p>Each item is inspected, cleaned and pressed.</p></li>
+          <li><h3>We deliver</h3><p>Everything comes back on hangers or folded, in sealed bags.</p></li>
         </ol>
       </div>
     </section>
 
-    <section id="order" class="section section-alt" aria-labelledby="order-title">
+    <section id="order" class="section" aria-labelledby="order-title">
       <div class="container order-inner">
-        <div>
+        <div class="order-copy">
           <h2 id="order-title">Book a pickup</h2>
-          <p><strong>Demo form:</strong> pressing the button only shows a preview of the order message. Nothing is sent anywhere or stored.</p>
-          <p class="note">In a real deployment this form would hand the order to the business, for example by WhatsApp.</p>
+          <p><strong>This is a demo form.</strong> The button shows a preview of your order message. Nothing is sent or stored.</p>
+          <p class="note">On a real site, this form would pass the order to the business, for example by WhatsApp.</p>
         </div>
         <form id="order-form" class="order-form" action="#order" method="get" novalidate>
           <div class="field">
@@ -171,15 +287,22 @@
             <label for="service">Service</label>
             <select id="service" name="service">
               <option>Dry cleaning</option>
-              <option>Wash &amp; fold</option>
-              <option>Ironing</option>
-              <option>Carpet cleaning</option>
-              <option>Shoes &amp; bags</option>
+              <option>Laundry</option>
+              <option>Pressing and steaming</option>
+              <option>Home textiles</option>
               <option>Other</option>
             </select>
           </div>
           <div class="field">
-            <label for="date">Preferred pickup date</label>
+            <label for="speed">Turnaround</label>
+            <select id="speed" name="speed">
+              <option>Standard, 2 days</option>
+              <option>Express, same day (+30%)</option>
+              <option>Urgent, 4 hours (+100%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Pickup date</label>
             <input id="date" name="date" type="date">
           </div>
           <div class="field field-full">
@@ -191,7 +314,7 @@
             <label for="consent">I agree to my details being used to process this order, as described in the <a href="privacy.html">privacy notice</a>.</label>
           </div>
           <p id="form-error" class="form-error" role="alert" hidden></p>
-          <button class="btn btn-primary field-full" type="submit">Preview order (demo)</button>
+          <button class="btn btn-ink field-full" type="submit">Preview order (demo)</button>
           <div id="order-preview" class="order-preview field-full" hidden>
             <p><strong>Demo only. Nothing was sent.</strong> A real site would deliver this message:</p>
             <pre id="order-preview-text"></pre>
@@ -200,21 +323,21 @@
       </div>
     </section>
 
-    <section id="faq" class="section" aria-labelledby="faq-title">
+    <section id="faq" class="section section-rinse" aria-labelledby="faq-title">
       <div class="container narrow">
-        <h2 id="faq-title">Frequently asked questions</h2>
-        <details><summary>How long does it take?</summary><p>Standard orders take 48 hours. Express orders take 24 hours. Carpets, leather and fur take 3 to 7 days.</p></details>
-        <details><summary>Where do you pick up?</summary><p>Anywhere in the city. Pickup and delivery are free on orders over 5,000 ₸. Smaller orders pay a flat 1,000 ₸.</p></details>
-        <details><summary>What if a stain doesn't come out?</summary><p>We tell you before you pay. Some stains, such as old ink or bleach marks, can't be fully removed without damaging the fabric.</p></details>
-        <details><summary>How do I pay?</summary><p>By card, bank transfer or QR payment when your order is delivered.</p></details>
-        <details><summary>Are my items insured?</summary><p>Yes. Every item is tagged and recorded when we receive it, and is covered while it is with us.</p></details>
+        <h2 id="faq-title">Questions</h2>
+        <details><summary>How long does cleaning take?</summary><p>Two days as standard. Express orders are ready the same day for 30% extra, and urgent orders in 4 hours for double the price. Fur, sheepskin and wedding dresses can take longer.</p></details>
+        <details><summary>What if a stain won't come out?</summary><p>We tell you before you pay. Some marks, such as bleach or old ink, can't be removed without damaging the fabric, and we won't risk your garment.</p></details>
+        <details><summary>Do you work with companies?</summary><p>Yes. We clean uniforms, workwear and hotel textiles on separate terms.</p></details>
+        <details><summary>How do I pay?</summary><p>By card, transfer or QR code when your order is delivered or collected.</p></details>
+        <details><summary>Are my things insured?</summary><p>Every item is tagged and logged when we receive it, and is covered while it is with us.</p></details>
       </div>
     </section>
 
-    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+    <section id="contact" class="section" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div>
-          <h2 id="contact-title">Visit or contact us</h2>
+          <h2 id="contact-title">Find us</h2>
           <address>
             FreshFold Dry Cleaning<br>
             1 Demo Street, Fictional City<br>
@@ -225,9 +348,9 @@
         <div>
           <h3>Opening hours</h3>
           <dl class="hours">
-            <dt>Mon – Fri</dt><dd>08:00 – 21:00</dd>
-            <dt>Saturday</dt><dd>09:00 – 20:00</dd>
-            <dt>Sunday</dt><dd>10:00 – 18:00</dd>
+            <dt>Monday to Friday</dt><dd>08:00–21:00</dd>
+            <dt>Saturday</dt><dd>09:00–20:00</dd>
+            <dt>Sunday</dt><dd>10:00–18:00</dd>
           </dl>
         </div>
       </div>

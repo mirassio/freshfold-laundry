@@ -28,8 +28,12 @@ Browser ──HTTPS──► GitHub Pages (static files from /site)
 | ADR-3 | WhatsApp hand-off for orders (disabled in demo mode) | Customers in Kazakhstan already use WhatsApp, so no backend is needed. Disabled for the demo so visitors can't send personal data to a number nobody controls |
 | ADR-4 | System font stack, inline SVG art | No external requests (privacy, CSP, speed) |
 | ADR-5 | CSP in a `<meta>` tag | GitHub Pages can't set custom headers. Note that `frame-ancestors` can't be set this way |
+| ADR-7 | Self-hosted Barlow fonts (OFL licence in `site/fonts/OFL.txt`) | A distinctive typeface without calls to Google Fonts, which would break the CSP and leak visitor IPs |
 | ADR-6 | Demo safeguards enforced by CI (banner, noindex, no contact links) | A public, realistic-looking site for a fictional business must not mislead real people |
 
-## Visual design
-- Palette: teal `#0b5d6b` (primary), mint `#e6f4f1`, amber `#f2b84b` (accent). All text pairs meet 4.5:1 contrast.
-- Responsive breakpoints at 820 px and 560 px. Mobile-first touch targets are 44 px or larger.
+## Visual design (1.1.0, "claim ticket")
+- **Reference:** the colour family and information structure (categorised price list, surcharge list, turnaround tiers, reasons to choose) follow the dry-cleaning site the client gave as a reference. Its name, logo, imagery, copy, contact details and exact prices are **not** reused: all copy is original and prices are FreshFold's own.
+- **Palette:** ink `#0e3440` (text), sky `#62cadf` (hero field), deep cyan `#0098b6` / `#006f87` (accents and cyan text), ticket orange `#ff8c11`, green `#00af53` (markers only), rinse `#eaf8fb` (alternate sections). Darker text shades (`#006f87`, `#b35a00`, `#00803c`) keep every text pair at WCAG AA.
+- **Type:** Barlow Condensed for headings (echoes counter tickets and garment tags) and Barlow for body text.
+- **Signature element:** an orange claim ticket in the hero, with a punch hole and a perforated stub, showing the three turnaround tiers. It swings in once on load (skipped with reduced motion). The rest of the page is deliberately quiet: services as a list with care-label symbols, and a tabbed price board.
+- **Responsive:** breakpoints at 1060, 900, 760 and 560 px. Touch targets are 44 px or larger.
