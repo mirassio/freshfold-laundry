@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | FreshFold dry cleaning & laundry website |
-| Version | 1.6.0 |
+| Version | 1.6.1 |
 | Status | Approved for release as a **student / educational demo** (fictional business) |
 | Date | 2026-12-25 |
 
@@ -26,7 +26,7 @@ An educational project: a marketing website for a **fictional** dry cleaning and
 |---|---|---|
 | FR-1 | The home page shows the Services, Prices, How it works, Order, FAQ and Contact sections | `tests/site.test.mjs` FR-1 |
 | FR-2 | The price list shows at least 10 items priced in tenge (₸), grouped into categories, plus a list of surcharges and discounts | FR-2 test |
-| FR-9 | The site is available in Russian (default, at the root), Kazakh (`/kk/`) and English (`/en/`). Every page has a language switcher that opens the same page in the other language | I18N-1 test, manual test TC-12 |
+| FR-9 | The site is available in Russian (default, at the root), Kazakh (`/kk/`) and English (`/en/`). Every page has a language switcher (order: Kazakh, Russian, English) that opens the same page in the other language | I18N-1 test, manual test TC-12 |
 | FR-8 | Price categories are tabs that work with mouse and keyboard (arrow keys, Home, End). Without JavaScript, every category is shown | FR-8 test, manual test TC-11 |
 | FR-3 | The order form collects name, phone, address and service, and requires consent | FR-3 test, manual test TC-03 |
 | FR-4 | Every form control has a visible label | FR-4 test, pa11y |

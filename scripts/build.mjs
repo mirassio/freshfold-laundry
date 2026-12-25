@@ -12,9 +12,10 @@ import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = 'https://mirassio.github.io/freshfold-laundry/';
+// Order of the language switcher: Kazakh, Russian, English. Russian stays the default (site root).
 const LANGS = [
-  { code: 'ru', dir: '', label: 'Рус', name: 'Русский' },
   { code: 'kk', dir: 'kk/', label: 'Қаз', name: 'Қазақша' },
+  { code: 'ru', dir: '', label: 'Рус', name: 'Русский' },
   { code: 'en', dir: 'en/', label: 'Eng', name: 'English' },
 ];
 const DEFAULT = 'ru';
