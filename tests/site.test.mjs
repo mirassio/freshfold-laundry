@@ -98,3 +98,12 @@ test('NFR-DEMO-2: no real contact channels (no WhatsApp, tel: or mailto: links)'
     }
   }
 });
+
+test('FR-8: every price tab controls an existing panel, and fonts are self-hosted', () => {
+  const tabs = [...index.matchAll(/role="tab"[^>]*aria-controls="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(tabs.length >= 4, 'expected at least 4 price tabs');
+  for (const id of tabs) assert.match(index, new RegExp(`id="${id}" role="tabpanel"`), `missing panel ${id}`);
+  const css = read('css/styles.css');
+  for (const [, url] of css.matchAll(/url\("\.\.\/([^"]+)"\)/g)) assert.ok(existsSync(join(root, url)), `missing font ${url}`);
+  assert.doesNotMatch(css + index, /fonts\.(googleapis|gstatic)\.com/, 'fonts must not load from Google');
+});
