@@ -31,6 +31,12 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
 | TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
 
+## Results, release 1.3.0
+- Stylelint: 0 problems (auto-fixed to modern colour notation; classic media queries kept for Safari before 16.4)
+- Lighthouse (4 pages): performance 100, accessibility 100, best practices 100; page weight 200–272 KB; 0 third-party requests. Overall SEO score is lower by design (noindex), so the individual SEO audits are asserted instead
+- lychee: 122 links (40 unique), 0 errors. It was shown to fail on a missing page and on a missing anchor
+- Unit tests 16/16, pa11y 6/6
+
 ## Results, release 1.2.1
 - Unit tests: 16/16 passed (new NFR-I18N-3: no split fonts, cache-busted assets)
 - pa11y-ci: 6/6 URLs, 0 errors

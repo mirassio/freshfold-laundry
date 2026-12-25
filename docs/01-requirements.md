@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | FreshFold dry cleaning & laundry website |
-| Version | 1.2.1 |
+| Version | 1.3.0 |
 | Status | Approved for release as a **student / educational demo** (fictional business) |
 | Date | 2026-12-25 |
 
@@ -43,11 +43,12 @@ An educational project: a marketing website for a **fictional** dry cleaning and
 | NFR-SEC-2 | Security | HTTPS only (GitHub Pages enforces it). Dependencies are watched by Dependabot | Repo settings |
 | NFR-PRIV-1 | Privacy | No cookies, analytics, storage or network calls. Personal data never leaves the browser | Unit test, code review |
 | NFR-COMP-1 | Compliance | A privacy notice that covers the Kazakhstan Law "On Personal Data and Its Protection", with explicit consent | Unit test, legal review (owner) |
-| NFR-PERF-1 | Performance | No frameworks. Fonts are self-hosted, one file per weight. Page weight under 300 KB | Manual check (1.2.1: about 285 KB including all four font files) |
+| NFR-PERF-1 | Performance | No frameworks. Fonts are self-hosted, one file per weight. Page weight under 300 KB | Lighthouse CI budget, checked on every PR (1.3.0: 270–272 KB home pages, 200 KB privacy) |
 | NFR-I18N-1 | Localisation | Each language page sets the right `lang`, links its alternates with `hreflang`, and has the same structure and prices as the others | I18N-1, I18N-2 tests |
 | NFR-I18N-2 | Localisation | Russian and Kazakh contain no untranslated English. All languages share the same set of text keys (the build fails otherwise) | I18N-3 test, build script |
 | NFR-PORT-1 | Hosting | A static site that runs on any free static host (GitHub Pages) | Deployment |
 | NFR-DEMO-1 | Honesty | Every page shows a "Student project, not a real business" banner, has `noindex, nofollow`, and `robots.txt` disallows all crawling | NFR-DEMO-1 test |
 | NFR-DEMO-2 | Honesty / privacy | No real contact channels: no WhatsApp, `tel:` or `mailto:` links. Contact details are marked fictional | NFR-DEMO-2 test |
 | NFR-I18N-3 | Localisation | Kazakh text renders in one typeface with correct spacing: fonts are not split by character set, the fallback fonts cover Kazakh, and CSS/JS URLs carry a content hash so pages never pair with an outdated stylesheet | NFR-I18N-3 test, `scripts/subset_fonts.py` coverage check |
+| NFR-QUAL-1 | Quality | Every PR passes CSS lint (Stylelint), Lighthouse (performance ≥ 90, accessibility ≥ 95, best practices ≥ 95, core SEO audits, zero third-party requests) and a link check covering internal links, anchors and external URLs | CI steps "CSS lint", "Lighthouse", "Links" |
 | NFR-MAINT-1 | Maintainability | Plain HTML, CSS and JS. Pages are generated from one template per page by a zero-dependency Node script (`npm run build`), and the output is committed so GitHub Pages serves it as-is. CI fails if the committed pages are out of date. Every change goes through a pull request with CI | `check:build` in CI, branch protection |

@@ -2,6 +2,14 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-25
+### Added
+- CI quality gates: Stylelint for CSS, Lighthouse CI (score thresholds, 300 KB page budget, no third-party requests; reports kept as a build artifact, not uploaded anywhere) and a lychee link check with anchor checking, run against the site served at its production path
+- `CLAUDE.md` with the project rules for AI-assisted work
+
+### Changed
+- CSS normalised by Stylelint (colour notation, shorthand); the visually-hidden helper uses `clip-path` instead of the deprecated `clip`
+
 ## [1.2.1] - 2026-12-25
 ### Fixed
 - Kazakh text looked uneven. Three causes: (1) fonts were split by character set, so kerning was lost around ә ү ө and similar letters; (2) the heading fallback "Arial Narrow" lacks ә ү ң, so those letters appeared in wider Arial while fonts loaded; (3) right after a deploy, browsers could keep the old cached stylesheet. Now one font file per weight covers Latin and all Cyrillic, fallbacks are system fonts with Kazakh support, the heading font is preloaded, and CSS/JS URLs carry a content hash

@@ -1,0 +1,9 @@
+# Link check (CI step "Links"). Pages are served under /freshfold-laundry/,
+# exactly like GitHub Pages, so absolute links resolve as in production.
+include_fragments = "full"
+max_retries = 3
+retry_wait_time = 2
+timeout = 20
+accept = ["200..=299", "429"]
+# Placeholder / demo addresses that are intentionally not real.
+exclude = ["^https?://(www\\.)?example\\.(com|org)", "^mailto:", "^tel:"]

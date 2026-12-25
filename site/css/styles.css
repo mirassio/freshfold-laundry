@@ -21,7 +21,7 @@
   --rinse: #eaf8fb;        /* alternate section background */
   --line: #b9dde6;         /* rules and dividers */
   --field: #5a8d9a;        /* form borders, 3:1 on white */
-  --white: #ffffff;
+  --white: #fff;
 
   --display: "Fira Sans Condensed", system-ui, "Segoe UI", Roboto, sans-serif;
   --body: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -42,7 +42,7 @@ p { margin: 0 0 1em; }
 
 .container { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
 .narrow { width: min(760px, 100% - 2.5rem); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip-link { position: absolute; left: -999px; top: 0.5rem; z-index: 100; background: var(--ink); color: var(--white); padding: 0.5rem 1rem; border-radius: 6px; }
 .skip-link:focus { left: 0.5rem; color: var(--white); }
 
@@ -75,7 +75,7 @@ p { margin: 0 0 1em; }
 .lang ul { display: flex; gap: 2px; margin: 0; padding: 3px; list-style: none; background: var(--rinse); border: 1px solid var(--line); border-radius: 8px; }
 .lang a { display: flex; align-items: center; justify-content: center; min-width: 2.9rem; min-height: 36px; padding: 0 0.6rem; border-radius: 6px; color: var(--ink); font: 600 0.95rem/1 var(--body); text-decoration: none; transition: background-color 0.15s, color 0.15s; }
 .lang a:hover { background: var(--white); }
-.lang a[aria-current="true"] { background: var(--ink); color: var(--white); box-shadow: 0 1px 3px rgba(14, 52, 64, 0.3); }
+.lang a[aria-current="true"] { background: var(--ink); color: var(--white); box-shadow: 0 1px 3px rgb(14 52 64 / 30%); }
 .lang a:focus-visible { outline-offset: 1px; }
 .lang-static { margin-left: auto; }
 .lang-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; font-weight: 600; }
@@ -111,20 +111,20 @@ p { margin: 0 0 1em; }
 .ticket {
   position: relative; align-self: end; margin: 0 0 -4.5rem; padding: 3.1rem 2rem 1.6rem;
   background: var(--orange); color: var(--ink); border-radius: 6px;
-  box-shadow: 0 22px 40px -18px rgba(14, 52, 64, 0.55);
+  box-shadow: 0 22px 40px -18px rgb(14 52 64 / 55%);
   transform: rotate(3deg); transform-origin: 50% 0;
   animation: ticket-hang 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both 0.15s;
 }
 /* punch hole */
-.ticket::before { content: ""; position: absolute; top: 1rem; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--sky); box-shadow: inset 0 2px 3px rgba(14, 52, 64, 0.35); }
-.ticket-no { position: relative; margin: 0 -2rem 1.1rem; padding: 0 2rem 0.9rem; border-bottom: 2px dashed rgba(14, 52, 64, 0.45); font: 600 1.05rem/1 var(--display); letter-spacing: 0.04em; }
+.ticket::before { content: ""; position: absolute; top: 1rem; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--sky); box-shadow: inset 0 2px 3px rgb(14 52 64 / 35%); }
+.ticket-no { position: relative; margin: 0 -2rem 1.1rem; padding: 0 2rem 0.9rem; border-bottom: 2px dashed rgb(14 52 64 / 45%); font: 600 1.05rem/1 var(--display); letter-spacing: 0.04em; }
 /* tear-off notches either side of the perforation */
 .ticket-no::before, .ticket-no::after { content: ""; position: absolute; bottom: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--sky); }
 .ticket-no::before { left: -10px; }
 .ticket-no::after { right: -10px; }
 .ticket-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.4rem; }
 .ticket-tiers { margin: 0 0 1.25rem; }
-.tier { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(14, 52, 64, 0.25); }
+.tier { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1rem; padding: 0.45rem 0; border-bottom: 1px solid rgb(14 52 64 / 25%); }
 .tier dt { font: 700 2.3rem/1 var(--display); }
 .tier dd { margin: 0; font-weight: 600; text-align: right; }
 .tier:first-child dt { font-size: 3.2rem; }
@@ -196,7 +196,7 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 1060px) {
   .price-board { grid-template-columns: minmax(0, 1fr) 300px; }
-  .js .tablist { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .js .tablist { grid-column: 1 / -1; flex-flow: row wrap; }
 }
 @media (max-width: 760px) {
   .price-board { grid-template-columns: 1fr; }
