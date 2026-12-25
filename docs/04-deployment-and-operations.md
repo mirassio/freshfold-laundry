@@ -13,6 +13,15 @@ Pages in `site/` (except `404.html`) are **generated**. Never edit them directly
 2. Run `npm run build`, then `npm test`.
 3. Commit `src/` and the regenerated `site/` together. CI runs `npm run check:build` and fails if they don't match.
 
+## Rebuilding the fonts
+Only needed to change weights or character coverage. Download the Fira TTFs from google/fonts (`ofl/firasans`, `ofl/firasanscondensed`), then:
+```bash
+pip install fonttools brotli
+python scripts/subset_fonts.py <folder with the TTFs> site/fonts
+npm run build   # updates the content hash in page URLs
+```
+The script fails if any Kazakh letter is missing.
+
 ## Change & release process
 1. Open an issue (bug or feature template).
 2. Create a branch `feat/<short-name>` or `fix/<short-name>` from `main`.

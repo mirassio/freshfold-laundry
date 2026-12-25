@@ -116,7 +116,7 @@ test('internal links resolve to existing files or anchors', () => {
       }
       let target = href.startsWith('/freshfold-laundry/')
         ? href.replace('/freshfold-laundry/', '')
-        : posix.normalize(posix.join(posix.dirname(p), href.split('#')[0]));
+        : posix.normalize(posix.join(posix.dirname(p), href.split(/[?#]/)[0]));
       if (target === '.' || target === '' || target.endsWith('/')) target = posix.join(target === '.' ? '' : target, 'index.html');
       assert.ok(existsSync(join(root, target)), `${p}: broken link ${href} (→ ${target})`);
     }
@@ -173,5 +173,15 @@ test('I18N-3: Russian and Kazakh dictionaries contain no untranslated English te
       const plain = value.replace(/<[^>]+>|FreshFold|WhatsApp|GitHub Pages|QR|IP|cookie|demo@example\.com|BIN/g, '');
       assert.ok(!(value === en[key] && /[a-z]{3}/i.test(plain)), `${lang}.json "${key}" is still English: ${value}`);
     }
+  }
+});
+
+test('NFR-I18N-3: one font file per weight covers Latin and all Kazakh letters; CSS and JS URLs are cache-busted', () => {
+  const css = read('css/styles.css');
+  assert.doesNotMatch(css, /unicode-range/, 'fonts must not be split by character set (breaks Kazakh kerning)');
+  assert.equal((css.match(/@font-face/g) || []).length, 4, 'expected 4 font faces');
+  for (const { file, html } of homes) {
+    assert.match(html, /href="(\.\.\/)?css\/styles\.css\?v=[0-9a-f]{10}"/, `${file}: stylesheet URL not cache-busted`);
+    assert.match(html, /src="(\.\.\/)?js\/main\.js\?v=[0-9a-f]{10}"/, `${file}: script URL not cache-busted`);
   }
 });

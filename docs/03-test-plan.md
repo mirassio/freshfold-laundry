@@ -31,6 +31,13 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
 | TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
 
+## Results, release 1.2.1
+- Unit tests: 16/16 passed (new NFR-I18N-3: no split fonts, cache-busted assets)
+- pa11y-ci: 6/6 URLs, 0 errors
+- Chrome DevTools protocol: every text element on the Kazakh home page is drawn in Fira with no fallback font. `subset_fonts.py` confirms all Kazakh letters are in every font file (the tenge sign ₸ is not in Fira and comes from the system font)
+- Kazakh word widths, split vs merged fonts at 100 px: "Үтіктеу" −5.1 px, "Сәрсенбіде" −2.0 px, "өңдеу" +1.6 px (kerning restored)
+- New language switcher checked at 1440 px and 390 px. No horizontal overflow
+
 ## Results, release 1.2.0
 - Build: all three dictionaries have the same keys, and the generated pages match the committed ones
 - html-validate: 0 errors on 7 pages
