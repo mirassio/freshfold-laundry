@@ -19,9 +19,15 @@ A fictional dry-cleaning site built as a student SDLC project: static HTML, CSS 
 - **Fonts:** one WOFF2 per weight with Latin and all Cyrillic, built by `scripts/subset_fonts.py`. Don't split fonts by `unicode-range`: kerning breaks for the Kazakh letters ә ғ қ ң ө ұ ү һ і. Keep `font-display: swap` with the size-adjusted fallbacks from `scripts/fallback_metrics.py`. They keep layout shift at 0. `optional` was tried and rejected because slow first visits never got Fira.
 - **CSS:** keep `max-width`/`min-width` media queries, not the `width <=` range syntax (it needs Safari 16.4+). Stylelint enforces this.
 
+## Security
+- Pin every Action to a full commit SHA with a `# vX.Y.Z` comment, and use `persist-credentials: false` on checkout. The NFR-SEC-2 test enforces both.
+- `npm run audit` must pass. Don't silence a new advisory: fix it, or add a reviewed entry to `security/audit-allowlist.json` (one advisory, the allowed direct dependency, the reason, and a review date at most about 3 months out) and update the table in `SECURITY.md`.
+- Run `/security-review` on changes before merging.
+
 ## Commands
 - `npm run build` generates the pages; `npm run check:build` verifies them without writing.
 - `npm test` runs html-validate, Stylelint and the requirement tests in `tests/`.
+- `npm run audit` runs the dependency audit gate.
 - `npm run serve`, then `npm run test:a11y` (pa11y on port 8080).
 - `npm run test:lighthouse` runs Lighthouse CI: scores and a 300 KB page budget. Locally, set `CHROME_PATH`.
 - CI also checks links with lychee (`lychee.toml`), against the site served under `/freshfold-laundry/`.

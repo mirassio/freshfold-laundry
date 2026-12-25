@@ -199,3 +199,15 @@ test('FR-5: form patterns compile in browsers (v flag); every required field has
     }
   }
 });
+
+test('NFR-SEC-2: every GitHub Action is pinned to a full commit SHA with a version comment', () => {
+  const dir = new URL('../.github/workflows/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.yml'))) {
+    const yml = readFileSync(new URL(f, dir), 'utf8');
+    for (const [, ref] of yml.matchAll(/^\s*-?\s*uses:\s*(\S+.*)$/gm)) {
+      if (ref.startsWith('./')) continue; // local reusable workflow
+      assert.match(ref, /^[\w.-]+\/[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/, `${f}: "${ref}" is not pinned to a commit SHA`);
+    }
+    assert.doesNotMatch(yml, /persist-credentials:\s*true/, `${f}: checkout must not persist credentials`);
+  }
+});

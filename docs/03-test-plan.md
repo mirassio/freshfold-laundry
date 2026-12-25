@@ -31,6 +31,12 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
 | TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
 
+## Results, release 1.5.0 (security hardening)
+- `npm run audit`: passes with 10 allowlisted advisories (all through pa11y-ci → cheerio, dev-only). Shown to fail on an unlisted advisory, an expired review date and a new dependency path
+- Forcing patched versions with npm overrides was tested and rejected: cheerio failed with `adapter.isTag is not a function`
+- NFR-SEC-2 test: shown to fail when an Action uses a tag instead of a SHA
+- Unit tests 18/18
+
 ## Results, release 1.4.0 (UI/UX review)
 - Audit at 375 px: tap targets measured. Menu button 45×29, language links 42×36 and FAQ questions 27 px tall were raised to 44 px. No text under 14 px, inputs 17 px (no iOS zoom on focus), visible focus on every element, no horizontal scroll
 - Form: submitting "12" as the phone number is now rejected. The old pattern was invalid under the regex `v` flag that browsers use, so it was silently ignored. Field errors appear and clear as the user types. Covered by the FR-5 test
