@@ -3,11 +3,13 @@
    with darker text shades so every text pair meets WCAG AA. */
 
 /* One file per weight with Latin + all Cyrillic (see scripts/subset_fonts.py): splitting by
-   character set broke kerning between Kazakh letters and the rest of the alphabet. */
+   character set broke kerning between Kazakh letters and the rest of the alphabet.
+   Headings use font-display: optional (the font is preloaded): the condensed face is much narrower than
+   any fallback, so swapping it in late re-wrapped the hero heading and shifted the page (CLS 0.25 on CI). */
 @font-face { font-family: "Fira Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-400.woff2") format("woff2"); }
 @font-face { font-family: "Fira Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-600.woff2") format("woff2"); }
-@font-face { font-family: "Fira Sans Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-condensed-600.woff2") format("woff2"); }
-@font-face { font-family: "Fira Sans Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 600; font-style: normal; font-display: optional; src: url("../fonts/fira-sans-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 700; font-style: normal; font-display: optional; src: url("../fonts/fira-sans-condensed-700.woff2") format("woff2"); }
 
 :root {
   --ink: #0e3440;          /* text, buttons */
