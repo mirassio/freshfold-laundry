@@ -33,8 +33,8 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 
 ## Results, release 1.3.0
 - Stylelint: 0 problems (auto-fixed to modern colour notation; classic media queries kept for Safari before 16.4)
-- Lighthouse (4 pages): performance 100, accessibility 100, best practices 100; page weight 200–272 KB; 0 third-party requests. Overall SEO score is lower by design (noindex), so the individual SEO audits are asserted instead
-- lychee: 122 links (40 unique), 0 errors. It was shown to fail on a missing page and on a missing anchor
+- Lighthouse in CI (Linux, median of 3 runs, 4 pages): performance 100, accessibility 100, best practices 100, CLS 0 (was 0.19–0.35 before the fallback fix); 0 third-party requests. Overall SEO score is lower by design (noindex), so the individual SEO audits are asserted instead
+- lychee: 0 errors in CI. It was shown to fail on a missing page and on a missing anchor
 - Unit tests 16/16, pa11y 6/6
 
 ## Results, release 1.2.1

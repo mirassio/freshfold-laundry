@@ -16,7 +16,7 @@ A fictional dry-cleaning site built as a student SDLC project: static HTML, CSS 
 - **Demo safeguards (NFR-DEMO-1/2):** the "student project, not a real business" banner on every page; `noindex` plus `robots.txt` `Disallow: /`; no `tel:`, `mailto:` or `wa.me` links; fictional contacts only (+7 (000) 000-00-00, demo@example.com); the form shows an on-page preview and never sends anything.
 - **CSP in a meta tag:** no inline scripts, styles or event handlers, and no third-party requests (fonts are self-hosted). No cookies, storage or network calls in JS.
 - **Accessibility:** WCAG 2 AA, 4.5:1 text contrast, a `<label>` for every control, visible focus, reduced motion respected.
-- **Fonts:** one WOFF2 per weight with Latin and all Cyrillic, built by `scripts/subset_fonts.py`. Don't split fonts by `unicode-range`: kerning breaks for the Kazakh letters ә ғ қ ң ө ұ ү һ і.
+- **Fonts:** one WOFF2 per weight with Latin and all Cyrillic, built by `scripts/subset_fonts.py`. Don't split fonts by `unicode-range`: kerning breaks for the Kazakh letters ә ғ қ ң ө ұ ү һ і. Keep `font-display: swap` with the size-adjusted fallbacks from `scripts/fallback_metrics.py`. They keep layout shift at 0. `optional` was tried and rejected because slow first visits never got Fira.
 - **CSS:** keep `max-width`/`min-width` media queries, not the `width <=` range syntax (it needs Safari 16.4+). Stylelint enforces this.
 
 ## Commands

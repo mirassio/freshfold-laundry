@@ -7,6 +7,10 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - CI quality gates: Stylelint for CSS, Lighthouse CI (score thresholds, 300 KB page budget, no third-party requests; reports kept as a build artifact, not uploaded anywhere) and a lychee link check with anchor checking, run against the site served at its production path
 - `CLAUDE.md` with the project rules for AI-assisted work
 
+### Fixed
+- Page content jumped while fonts loaded (layout shift up to 0.35 on Linux, also visible on slow connections). The fallback fonts (Segoe UI, Roboto, DejaVu Sans) are now size-adjusted to Fira's width on the site's own text, so nothing re-wraps when Fira arrives. Body fonts are preloaded as well
+- Asset hashes no longer depend on line endings (CRLF on Windows vs LF in CI)
+
 ### Changed
 - CSS normalised by Stylelint (colour notation, shorthand); the visually-hidden helper uses `clip-path` instead of the deprecated `clip`
 

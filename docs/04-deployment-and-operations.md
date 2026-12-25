@@ -20,7 +20,7 @@ pip install fonttools brotli
 python scripts/subset_fonts.py <folder with the TTFs> site/fonts
 npm run build   # updates the content hash in page URLs
 ```
-The script fails if any Kazakh letter is missing.
+The script fails if any Kazakh letter is missing. If the text changes a lot, or fonts change, regenerate the fallback metrics with `python scripts/fallback_metrics.py <fonts dir>` (the docstring lists the fallback font files it needs) and paste the output into `styles.css`.
 
 ## Change & release process
 1. Open an issue (bug or feature template).
