@@ -2,6 +2,13 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-25
+### Security
+- GitHub Actions pinned to full commit SHAs, and checkout no longer keeps the CI token on disk. A test enforces both
+- CodeQL code scanning (JavaScript and workflow files) and OpenSSF Scorecard added
+- Dependency audit gate in CI, with documented, time-limited exceptions (`security/audit-allowlist.json`, accepted risks in `SECURITY.md`)
+- Repository settings: Dependabot alerts and automatic security fixes enabled. Private vulnerability reporting enabled, so the channel described in SECURITY.md now works
+
 ## [1.4.0] - 2026-12-25
 ### Added
 - Booking form: required fields are marked with *, with a note at the top. Each invalid field shows its own message (linked for screen readers), which disappears as soon as the field is fixed. The summary near the button no longer repeats the consent message

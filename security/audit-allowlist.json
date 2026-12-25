@@ -1,0 +1,95 @@
+{
+  "$comment": "Reviewed exceptions for scripts/audit.mjs. Each entry: one advisory, the only direct dependency allowed to pull it in, why it cannot affect visitors, and when to re-check. Remove entries as soon as upstream ships a compatible fix.",
+  "advisories": [
+    {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "via": [
+        "pa11y-ci"
+      ],
+      "reason": "DoS / selector-parsing bug in an HTML parser. pa11y-ci uses cheerio only to read a sitemap; this project passes explicit URLs and no sitemap, and CI only parses our own pages. Dev-only: nothing ships to visitors. No compatible fix: patched majors break cheerio 1.2.0 (verified: adapter.isTag is not a function), and npm's suggested fix downgrades pa11y-ci to 3.1.0.",
+      "reviewBy": "2027-03-31"
+    }
+  ]
+}

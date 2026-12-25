@@ -1,6 +1,6 @@
 {
   "name": "freshfold-laundry",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Static marketing website for a dry cleaning & laundry business, hosted on GitHub Pages.",
   "scripts": {
@@ -12,7 +12,8 @@
     "serve": "http-server site -p 8080 -c-1",
     "test": "npm run lint:html && npm run lint:css && npm run test:unit",
     "lint:css": "stylelint \"site/css/**/*.css\"",
-    "test:lighthouse": "lhci autorun"
+    "test:lighthouse": "lhci autorun",
+    "audit": "node scripts/audit.mjs"
   },
   "engines": {
     "node": ">=20"
