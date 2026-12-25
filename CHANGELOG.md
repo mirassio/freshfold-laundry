@@ -2,6 +2,10 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.1] - 2026-12-25
+### Changed
+- Language switcher order is now Қаз, Рус, Eng (Kazakh first). Russian is still the default at the site root
+
 ## [1.6.0] - 2026-12-25
 ### Fixed
 - Keyboard focus rings were hard to see (orange or sky at 1.2–2.3:1). They are now ink, or orange on the dark footer
