@@ -211,3 +211,14 @@ test('NFR-SEC-2: every GitHub Action is pinned to a full commit SHA with a versi
     assert.doesNotMatch(yml, /persist-credentials:\s*true/, `${f}: checkout must not persist credentials`);
   }
 });
+
+test('NFR-A11Y-3: focus rings use high-contrast colours; the page never scrolls sideways', () => {
+  const css = read('css/styles.css');
+  const ring = css.match(/^:focus-visible \{ outline: 3px solid var\(--([\w-]+)\)/m);
+  assert.ok(ring, 'global :focus-visible rule missing');
+  // ink is 7:1 or more on white, rinse and sky; orange (2.3:1) and sky (1.2:1) failed WCAG 2.4.13 / 1.4.11.
+  assert.equal(ring[1], 'ink', 'global focus ring must be ink');
+  assert.doesNotMatch(css, /:focus[^{]*\{[^}]*outline:[^;}]*var\(--(sky|orange)\)(?![^}]*site-footer)/, 'sky/orange focus rings are too faint on light backgrounds');
+  assert.match(css, /html \{[^}]*overflow-x: clip/, 'html needs overflow-x: clip');
+  assert.match(css, /body \{[^}]*overflow-x: clip/, 'body needs overflow-x: clip');
+});
