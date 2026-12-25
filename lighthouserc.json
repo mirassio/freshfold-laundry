@@ -8,7 +8,7 @@
         "http://localhost/en/index.html",
         "http://localhost/privacy.html"
       ],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--no-sandbox --headless=new"
       }

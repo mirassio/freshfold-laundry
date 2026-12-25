@@ -41,6 +41,7 @@ jobs:
         with:
           name: lighthouse-reports
           path: .lighthouseci/
+          include-hidden-files: true
           retention-days: 14
       # Served under /freshfold-laundry/ exactly like GitHub Pages, so absolute links resolve as in production.
       - name: Serve site at its production path
