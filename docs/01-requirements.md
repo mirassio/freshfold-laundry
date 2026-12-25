@@ -37,6 +37,7 @@ An educational project: a marketing website for a **fictional** dry cleaning and
 | ID | Category | Requirement | Verified by |
 |---|---|---|---|
 | NFR-A11Y-1 | Accessibility | Meets WCAG 2.1 AA (contrast, labels, landmarks, keyboard use, skip link, reduced motion) | pa11y-ci (axe + HTML_CodeSniffer) in CI |
+| NFR-A11Y-2 | Accessibility | Text on the rotated hero ticket meets 4.5:1 contrast. Scanners can't sample a rotated background, so this is checked from the CSS colour tokens | NFR-A11Y-2 test |
 | NFR-SEC-1 | Security | A Content-Security-Policy on every page, no third-party scripts or styles, no inline JS | Unit test, html-validate |
 | NFR-SEC-2 | Security | HTTPS only (GitHub Pages enforces it). Dependencies are watched by Dependabot | Repo settings |
 | NFR-PRIV-1 | Privacy | No cookies, analytics, storage or network calls. Personal data never leaves the browser | Unit test, code review |

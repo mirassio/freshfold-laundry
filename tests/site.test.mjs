@@ -107,3 +107,18 @@ test('FR-8: every price tab controls an existing panel, and fonts are self-hoste
   for (const [, url] of css.matchAll(/url\("\.\.\/([^"]+)"\)/g)) assert.ok(existsSync(join(root, url)), `missing font ${url}`);
   assert.doesNotMatch(css + index, /fonts\.(googleapis|gstatic)\.com/, 'fonts must not load from Google');
 });
+
+// The hero ticket is rotated, so automated scanners can't sample its background
+// (axe "bgOverlap"). It is excluded in .pa11yci.json and its contrast is checked here instead.
+test('NFR-A11Y-2: claim ticket text meets WCAG AA contrast (checked from CSS tokens)', () => {
+  const css = read('css/styles.css');
+  const token = (name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
+  const lum = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  assert.match(css, /\.ticket \{[^}]*background: var\(--orange\); color: var\(--ink\)/, 'ticket must use ink on orange');
+  assert.ok(ratio(token('ink'), token('orange')) >= 4.5, `ink on orange is ${ratio(token('ink'), token('orange')).toFixed(2)}:1`);
+});

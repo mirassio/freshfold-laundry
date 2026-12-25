@@ -32,8 +32,8 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 
 ## Results, release 1.1.0
 - html-validate: 0 errors
-- Unit tests: 12/12 passed
-- pa11y-ci: 2/2 URLs, 0 errors (axe also reports nothing needing review)
+- Unit tests: 13/13 passed
+- pa11y-ci: 2/2 URLs, 0 errors. The rotated hero ticket is excluded from the scan (`hideElements`), because axe cannot sample a rotated background. Its contrast (ink on orange, 5.7:1) is checked by unit test NFR-A11Y-2 instead
 - Manual (headless Chrome): TC-01 at 1440 px and 390 px with no horizontal overflow, TC-03, TC-04 (preview shows, no network requests), TC-06, TC-10 and TC-11 passed
 
 ## Results, release 1.0.0
