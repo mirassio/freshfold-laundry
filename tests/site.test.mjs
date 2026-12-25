@@ -179,7 +179,8 @@ test('I18N-3: Russian and Kazakh dictionaries contain no untranslated English te
 test('NFR-I18N-3: one font file per weight covers Latin and all Kazakh letters; CSS and JS URLs are cache-busted', () => {
   const css = read('css/styles.css');
   assert.doesNotMatch(css, /unicode-range/, 'fonts must not be split by character set (breaks Kazakh kerning)');
-  assert.equal((css.match(/@font-face/g) || []).length, 4, 'expected 4 font faces');
+  assert.equal((css.match(/@font-face \{[^}]*url\(/g) || []).length, 4, 'expected 4 web font faces');
+  assert.match(css, /size-adjust/, 'size-adjusted fallbacks keep text from re-wrapping when fonts load');
   for (const { file, html } of homes) {
     assert.match(html, /href="(\.\.\/)?css\/styles\.css\?v=[0-9a-f]{10}"/, `${file}: stylesheet URL not cache-busted`);
     assert.match(html, /src="(\.\.\/)?js\/main\.js\?v=[0-9a-f]{10}"/, `${file}: script URL not cache-busted`);

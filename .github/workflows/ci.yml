@@ -24,6 +24,8 @@ jobs:
         run: npm run check:build
       - name: HTML validation
         run: npm run lint:html
+      - name: CSS lint
+        run: npm run lint:css
       - name: Requirement tests
         run: npm run test:unit
       - name: Accessibility (WCAG 2 AA)
@@ -31,3 +33,32 @@ jobs:
           npx http-server site -p 8080 -s &
           npx wait-on http://localhost:8080/index.html
           npm run test:a11y
+      - name: Lighthouse (performance, best practices, 300 KB budget)
+        run: npm run test:lighthouse
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14
+      # Served under /freshfold-laundry/ exactly like GitHub Pages, so absolute links resolve as in production.
+      - name: Serve site at its production path
+        run: |
+          mkdir -p .linkcheck && cp -r site .linkcheck/freshfold-laundry
+          npx http-server .linkcheck -p 8081 -s &
+          npx wait-on http://localhost:8081/freshfold-laundry/index.html
+      - name: Links (internal, anchors, external)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --config lychee.toml --no-progress
+            http://localhost:8081/freshfold-laundry/
+            http://localhost:8081/freshfold-laundry/privacy.html
+            http://localhost:8081/freshfold-laundry/kk/
+            http://localhost:8081/freshfold-laundry/kk/privacy.html
+            http://localhost:8081/freshfold-laundry/en/
+            http://localhost:8081/freshfold-laundry/en/privacy.html
+            http://localhost:8081/freshfold-laundry/404.html
