@@ -1,6 +1,6 @@
 {
   "name": "freshfold-laundry",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Static marketing website for a dry cleaning & laundry business, hosted on GitHub Pages.",
   "scripts": {
