@@ -93,7 +93,9 @@ function render(templateName, lang) {
     // Cache busting: a content hash in the URL, so a new page never pairs with an old cached stylesheet.
     if (key.startsWith('asset:')) {
       const file = key.slice(6);
-      const hash = createHash('sha256').update(readFileSync(join(root, 'site', file))).digest('hex').slice(0, 10);
+      // Line endings normalised so Windows (CRLF) and CI (LF) checkouts produce the same hash.
+      const text = readFileSync(join(root, 'site', file), 'utf8').replace(/\r\n/g, '\n');
+      const hash = createHash('sha256').update(text).digest('hex').slice(0, 10);
       return `${base}${file}?v=${hash}`;
     }
     if (key in vars) return vars[key];
