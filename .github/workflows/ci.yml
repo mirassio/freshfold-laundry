@@ -20,6 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Generated pages are up to date
+        run: npm run check:build
       - name: HTML validation
         run: npm run lint:html
       - name: Requirement tests

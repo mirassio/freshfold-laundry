@@ -2,6 +2,19 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-25
+### Added
+- Russian (default, at the site root) and Kazakh (`/kk/`) versions. English moves to `/en/`
+- Language switcher on every page, always visible on mobile, with `hreflang` alternates
+- Pages generated from shared templates and per-language dictionaries (`scripts/build.mjs`, zero dependencies). CI checks that committed pages match the sources
+- Tests I18N-1 to I18N-3 (language setup, identical structure across languages, no leftover English)
+- Accessibility scan now covers all six pages
+
+### Changed
+- Fonts switched from Barlow to Fira Sans and Fira Sans Condensed for Russian and Kazakh Cyrillic support, split by character set
+- Prices are formatted per language (`1 150 ₸` in Russian and Kazakh, `1,150 ₸` in English)
+- 404 page in all three languages
+
 ## [1.1.0] - 2026-12-25
 ### Changed
 - New "claim ticket" visual design: sky-cyan hero with an orange turnaround ticket, Barlow and Barlow Condensed (self-hosted), and care-label icons for services

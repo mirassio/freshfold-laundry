@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <link rel="canonical" href="{{canonical}}">
+  {{alternates}}
+  <meta name="theme-color" content="#62cadf">
+  <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{base}}css/styles.css">
+  <script src="{{base}}js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{{skip}}</a>
+  <div class="demo-banner" role="note">{{banner}}</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{home}}" aria-label="{{nav.homeLabel}}">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9a3.5 3.5 0 1 1 3.5 3.5c-1.4 0-3.5.9-3.5 2.5v1L33 25c1.6 1.1.8 3.5-1.1 3.5H8.1c-1.9 0-2.7-2.4-1.1-3.5L20 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>FreshFold</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="visually-hidden">{{nav.menu}}</span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="{{nav.label}}">
+        <ul>
+          <li><a href="#services">{{nav.services}}</a></li>
+          <li><a href="#prices">{{nav.prices}}</a></li>
+          <li><a href="#how">{{nav.how}}</a></li>
+          <li><a href="#faq">{{nav.faq}}</a></li>
+          <li><a href="#contact">{{nav.contact}}</a></li>
+        </ul>
+        <a class="btn btn-ink btn-sm" href="#order">{{nav.book}}</a>
+      </nav>
+      <ul class="lang-switch" aria-label="{{lang.label}}">{{langSwitch}}</ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>{{hero.title1}}</span> <span>{{hero.title2}}</span></h1>
+          <p class="lead">{{hero.lead}}</p>
+          <div class="hero-actions">
+            <a class="btn btn-ink" href="#order">{{hero.book}}</a>
+            <a class="btn btn-line" href="#prices">{{hero.prices}}</a>
+          </div>
+        </div>
+
+        <aside class="ticket" aria-labelledby="ticket-title">
+          <p class="ticket-no">{{ticket.no}}</p>
+          <h2 id="ticket-title" class="ticket-title">{{ticket.title}}</h2>
+          <dl class="ticket-tiers">
+            <div class="tier"><dt>{{ticket.t1}}</dt><dd>{{ticket.t1d}}</dd></div>
+            <div class="tier"><dt>{{ticket.t2}}</dt><dd>{{ticket.t2d}}</dd></div>
+            <div class="tier"><dt>{{ticket.t3}}</dt><dd>{{ticket.t3d}}</dd></div>
+          </dl>
+          <p class="ticket-foot">{{ticket.foot}}</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">{{services.title}}</h2>
+        <p class="section-intro">{{services.intro}}</p>
+        <ul class="services">
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            <div><h3>{{services.s1}}</h3><p>{{services.s1d}}</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 14l5 24h24l5-24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 19c3-3 5-3 8 0s5 3 8 0 5-3 8 0 5 3 8 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <div><h3>{{services.s2}}</h3><p>{{services.s2d}}</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34h32c0-9-6-16-16-16h-4c-1-4-4-6-8-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="28" r="2" fill="currentColor"/></svg>
+            <div><h3>{{services.s3}}</h3><p>{{services.s3d}}</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9L41 38H7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+            <div><h3>{{services.s4}}</h3><p>{{services.s4d}}</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            <div><h3>{{services.s5}}</h3><p>{{services.s5d}}</p></div>
+          </li>
+          <li class="service">
+            <svg class="care" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14a4 4 0 1 1 4 4c-2 0-4 1-4 3v1l16 10c2 1 1 4-1 4H9c-2 0-3-3-1-4l16-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><h3>{{services.s6}}</h3><p>{{services.s6d}}</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="prices" class="section section-rinse" aria-labelledby="prices-title">
+      <div class="container">
+        <h2 id="prices-title">{{prices.title}}</h2>
+        <p class="section-intro">{{prices.intro}}</p>
+
+        <div class="price-board">
+          <div class="tablist" role="tablist" aria-label="{{prices.tabsLabel}}">
+            {{priceTabs}}
+          </div>
+
+          <div class="panels">
+{{pricePanels}}
+          </div>
+
+          <div class="modifiers">
+            <h3>{{mods.title}}</h3>
+            <p class="modifiers-intro">{{mods.intro}}</p>
+            <ul>
+              <li><span>{{mods.kids}}</span><b class="down">−40%</b></li>
+              <li><span>{{mods.pressOnly}}</span><b class="down">−30%</b></li>
+              <li><span>{{mods.laundry}}</span><b class="down">−20%</b></li>
+              <li><span>{{mods.delicate}}</span><b class="up">+20%</b></li>
+              <li><span>{{mods.soiled}}</span><b class="up">+30%</b></li>
+              <li><span>{{mods.express}}</span><b class="up">+30%</b></li>
+              <li><span>{{mods.urgent}}</span><b class="up">+100%</b></li>
+              <li><span>{{mods.stain}}</span><b>{{mods.stainPrice}}</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title">{{why.title}}</h2>
+        <div class="reasons">
+          <div class="reason"><h3>{{why.r1}}</h3><p>{{why.r1d}}</p></div>
+          <div class="reason"><h3>{{why.r2}}</h3><p>{{why.r2d}}</p></div>
+          <div class="reason"><h3>{{why.r3}}</h3><p>{{why.r3d}}</p></div>
+        </div>
+        <ul class="ticks">
+          <li>{{why.tick1}}</li>
+          <li>{{why.tick2}}</li>
+          <li>{{why.tick3}}</li>
+          <li>{{why.tick4}}</li>
+          <li>{{why.tick5}}</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section section-rinse" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">{{how.title}}</h2>
+        <ol class="steps">
+          <li><h3>{{how.s1}}</h3><p>{{how.s1d}}</p></li>
+          <li><h3>{{how.s2}}</h3><p>{{how.s2d}}</p></li>
+          <li><h3>{{how.s3}}</h3><p>{{how.s3d}}</p></li>
+          <li><h3>{{how.s4}}</h3><p>{{how.s4d}}</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="order" class="section" aria-labelledby="order-title">
+      <div class="container order-inner">
+        <div class="order-copy">
+          <h2 id="order-title">{{order.title}}</h2>
+          <p>{{order.demo}}</p>
+          <p class="note">{{order.note}}</p>
+        </div>
+        <form id="order-form" class="order-form" action="#order" method="get" novalidate
+              data-greeting="{{form.greeting}}" data-error="{{form.error}}" data-error-consent="{{form.errorConsent}}">
+          <div class="field">
+            <label for="name">{{form.name}}</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" data-msg="{{msg.name}}">
+          </div>
+          <div class="field">
+            <label for="phone">{{form.phone}}</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" pattern="[+0-9 ()\-]{7,20}" aria-describedby="phone-hint" data-msg="{{msg.phone}}">
+            <small id="phone-hint">{{form.phoneHint}}</small>
+          </div>
+          <div class="field">
+            <label for="address">{{form.address}}</label>
+            <input id="address" name="address" type="text" autocomplete="address-line1" required maxlength="160" data-msg="{{msg.address}}">
+          </div>
+          <div class="field">
+            <label for="service">{{form.service}}</label>
+            <select id="service" name="service" data-msg="{{msg.service}}">
+              <option>{{form.service1}}</option>
+              <option>{{form.service2}}</option>
+              <option>{{form.service3}}</option>
+              <option>{{form.service4}}</option>
+              <option>{{form.service5}}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="speed">{{form.speed}}</label>
+            <select id="speed" name="speed" data-msg="{{msg.speed}}">
+              <option>{{form.speed1}}</option>
+              <option>{{form.speed2}}</option>
+              <option>{{form.speed3}}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">{{form.date}}</label>
+            <input id="date" name="date" type="date" data-msg="{{msg.date}}">
+          </div>
+          <div class="field field-full">
+            <label for="notes">{{form.notes}}</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="500" data-msg="{{msg.notes}}"></textarea>
+          </div>
+          <div class="field field-full field-check">
+            <input id="consent" name="consent" type="checkbox" required>
+            <label for="consent">{{form.consentBefore}}<a href="privacy.html">{{form.consentLink}}</a>{{form.consentAfter}}</label>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button class="btn btn-ink field-full" type="submit">{{form.submit}}</button>
+          <div id="order-preview" class="order-preview field-full" hidden>
+            <p>{{form.previewTitle}}</p>
+            <pre id="order-preview-text"></pre>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-rinse" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">{{faq.title}}</h2>
+        <details><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>
+        <details><summary>{{faq.q2}}</summary><p>{{faq.a2}}</p></details>
+        <details><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
+        <details><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
+        <details><summary>{{faq.q5}}</summary><p>{{faq.a5}}</p></details>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="contact-title">{{contact.title}}</h2>
+          <address>
+            {{contact.company}}<br>
+            {{contact.address}}<br>
+            +7 (000) 000-00-00 <span class="fictional">{{contact.fictional}}</span><br>
+            demo@example.com <span class="fictional">{{contact.fictional}}</span>
+          </address>
+        </div>
+        <div>
+          <h3>{{contact.hours}}</h3>
+          <dl class="hours">
+            <dt>{{contact.weekdays}}</dt><dd>08:00–21:00</dd>
+            <dt>{{contact.saturday}}</dt><dd>09:00–20:00</dd>
+            <dt>{{contact.sunday}}</dt><dd>10:00–18:00</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> {{footer.text}}</p>
+      <p><a href="privacy.html">{{footer.privacy}}</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -7,6 +7,12 @@
 | Pull request (CI) | n/a (tests only) | PR branch |
 | Production | https://mirassio.github.io/freshfold-laundry/ | `main`, via `.github/workflows/deploy.yml` |
 
+## Editing content
+Pages in `site/` (except `404.html`) are **generated**. Never edit them directly:
+1. Change text in `src/i18n/ru.json`, `kk.json` and `en.json` (always all three), the layout in `src/templates/`, or prices in `src/prices.json`.
+2. Run `npm run build`, then `npm test`.
+3. Commit `src/` and the regenerated `site/` together. CI runs `npm run check:build` and fails if they don't match.
+
 ## Change & release process
 1. Open an issue (bug or feature template).
 2. Create a branch `feat/<short-name>` or `fix/<short-name>` from `main`.

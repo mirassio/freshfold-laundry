@@ -27,8 +27,17 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-07 | Use the keyboard only (Tab / Shift+Tab / Enter) | All controls can be reached, the focus ring is visible, the skip link works |
 | TC-08 | Visit `/does-not-exist` | The styled 404 page appears |
 | TC-09 | DevTools → Application | No cookies or storage are set. Network shows only same-origin requests |
+| TC-12 | On each page, use the language switcher (Рус / Қаз / Eng), on the home page and the privacy notice | The same page opens in the chosen language. The current language is highlighted. The form errors and preview appear in that language |
 | TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
 | TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
+
+## Results, release 1.2.0
+- Build: all three dictionaries have the same keys, and the generated pages match the committed ones
+- html-validate: 0 errors on 7 pages
+- Unit tests: 15/15 passed (including I18N-1 to I18N-3)
+- pa11y-ci: 6/6 URLs (home and privacy in ru, kk, en), 0 errors
+- Manual (headless Chrome): TC-12 passed (ru → kk → ru on the home page, en → kk on the privacy page). Kazakh error message and Russian order preview checked. No horizontal overflow at 1440, 1180 and 390 px in ru and kk
+- Translations: Russian and Kazakh written by the developer. **The Kazakh text should be reviewed by a native speaker before any real use**
 
 ## Results, release 1.1.0
 - html-validate: 0 errors

@@ -1,39 +1,60 @@
 // Static checks that enforce the requirements in docs/01-requirements.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
+const repo = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(repo, 'site');
 const read = (f) => readFileSync(join(root, f), 'utf8');
-const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
-const index = read('index.html');
+const walk = (dir) => readdirSync(dir).flatMap((f) => {
+  const p = join(dir, f);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
+const pages = walk(root).filter((f) => f.endsWith('.html')).map((f) => relative(root, f).split('\\').join('/'));
+const LANGS = { ru: '', kk: 'kk/', en: 'en/' };
+const homes = Object.entries(LANGS).map(([lang, dir]) => ({ lang, file: `${dir}index.html`, html: read(`${dir}index.html`) }));
+const dict = (lang) => JSON.parse(readFileSync(join(repo, 'src/i18n', `${lang}.json`), 'utf8'));
 
-test('FR-1: home page has all required sections', () => {
-  for (const id of ['services', 'prices', 'how', 'order', 'faq', 'contact']) {
-    assert.match(index, new RegExp(`id="${id}"`), `missing section #${id}`);
+test('FR-1: every home page has all required sections', () => {
+  for (const { file, html } of homes) {
+    for (const id of ['services', 'prices', 'how', 'order', 'faq', 'contact']) {
+      assert.match(html, new RegExp(`id="${id}"`), `${file}: missing section #${id}`);
+    }
   }
 });
 
-test('FR-2: price list contains prices in tenge', () => {
-  const prices = index.match(/\d[\d,]* ₸/g) || [];
-  assert.ok(prices.length >= 10, `expected >= 10 prices, found ${prices.length}`);
-});
-
-test('FR-3: order form has required fields and consent checkbox', () => {
-  for (const id of ['name', 'phone', 'address', 'service', 'consent']) {
-    assert.match(index, new RegExp(`id="${id}"`), `missing field #${id}`);
+test('FR-2: price lists contain prices in tenge', () => {
+  for (const { file, html } of homes) {
+    const prices = html.match(/\d[\d,\u00a0]*\u00a0₸/g) || [];
+    assert.ok(prices.length >= 10, `${file}: expected >= 10 prices, found ${prices.length}`);
   }
-  assert.match(index, /id="consent"[^>]*required/);
 });
 
-test('FR-4: every form control has a label', () => {
-  const ids = [...index.matchAll(/<(?:input|select|textarea)[^>]*id="([^"]+)"/g)].map((m) => m[1]);
-  for (const id of ids) assert.match(index, new RegExp(`<label for="${id}"`), `no label for #${id}`);
+test('FR-3 / FR-4: order form has required fields, consent, and a label for every control', () => {
+  for (const { file, html } of homes) {
+    for (const id of ['name', 'phone', 'address', 'service', 'consent']) {
+      assert.match(html, new RegExp(`id="${id}"`), `${file}: missing field #${id}`);
+    }
+    assert.match(html, /id="consent"[^>]*required/, `${file}: consent not required`);
+    const ids = [...html.matchAll(/<(?:input|select|textarea)[^>]*id="([^"]+)"/g)].map((m) => m[1]);
+    for (const id of ids) assert.match(html, new RegExp(`<label for="${id}"`), `${file}: no label for #${id}`);
+  }
 });
 
-test('NFR-SEC-1: every page sets a Content-Security-Policy and loads no third-party scripts/styles', () => {
+test('FR-8: every price tab controls an existing panel, and fonts are self-hosted', () => {
+  for (const { file, html } of homes) {
+    const tabs = [...html.matchAll(/role="tab"[^>]*aria-controls="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(tabs.length >= 4, `${file}: expected at least 4 price tabs`);
+    for (const id of tabs) assert.match(html, new RegExp(`id="${id}" role="tabpanel"`), `${file}: missing panel ${id}`);
+  }
+  const css = read('css/styles.css');
+  for (const [, url] of css.matchAll(/url\("\.\.\/([^"]+)"\)/g)) assert.ok(existsSync(join(root, url)), `missing font ${url}`);
+  assert.doesNotMatch(css, /fonts\.(googleapis|gstatic)\.com/, 'fonts must not load from Google');
+});
+
+test('NFR-SEC-1: every page sets a CSP and loads no third-party or inline code', () => {
   for (const p of pages) {
     const html = read(p);
     assert.match(html, /http-equiv="Content-Security-Policy"/, `${p}: no CSP`);
@@ -41,6 +62,7 @@ test('NFR-SEC-1: every page sets a Content-Security-Policy and loads no third-pa
     assert.doesNotMatch(html, /<link[^>]+rel="stylesheet"[^>]+href="https?:/, `${p}: external stylesheet`);
     assert.doesNotMatch(html, /\son[a-z]+="/, `${p}: inline event handler`);
     assert.doesNotMatch(html, /<script>(?!<\/script>)/, `${p}: inline script`);
+    assert.doesNotMatch(html, /fonts\.(googleapis|gstatic)\.com/, `${p}: Google Fonts`);
   }
 });
 
@@ -51,61 +73,14 @@ test('NFR-PRIV-1: no cookies, storage, analytics or network calls in JS', () => 
   }
 });
 
-test('NFR-A11Y-1: pages declare language, viewport, title and a skip link / main landmark', () => {
+test('NFR-A11Y-1: pages declare language, viewport, title and a main landmark', () => {
   for (const p of pages) {
     const html = read(p);
-    assert.match(html, /<html lang="[a-z]{2}">/, `${p}: lang`);
+    assert.match(html, /<html lang="(ru|kk|en)">/, `${p}: lang`);
     assert.match(html, /name="viewport"/, `${p}: viewport`);
     assert.match(html, /<title>[^<]{5,}<\/title>/, `${p}: title`);
     assert.match(html, /<main id="main"/, `${p}: main landmark`);
   }
-});
-
-test('NFR-COMP-1: privacy notice exists and is linked from the home page', () => {
-  assert.ok(existsSync(join(root, 'privacy.html')));
-  assert.match(index, /href="privacy.html"/);
-});
-
-test('internal links resolve to existing files or anchors', () => {
-  for (const p of pages.filter((f) => f !== '404.html')) {
-    const html = read(p);
-    for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
-      if (/^(https?:|mailto:|tel:)/.test(href) || href === './') continue;
-      if (href.startsWith('#')) {
-        assert.match(html, new RegExp(`id="${href.slice(1)}"`), `${p}: broken anchor ${href}`);
-      } else {
-        assert.ok(existsSync(join(root, href.split('#')[0])), `${p}: broken link ${href}`);
-      }
-    }
-  }
-});
-
-test('NFR-DEMO-1: every page shows the student-project banner and is hidden from search engines', () => {
-  for (const p of pages) {
-    const html = read(p);
-    assert.match(html, /class="demo-banner"[^>]*>[\s\S]*not a real business/, `${p}: demo banner missing`);
-    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${p}: noindex missing`);
-  }
-  assert.match(read('robots.txt'), /Disallow: \/\s*$/m, 'robots.txt must disallow all');
-  assert.ok(!existsSync(join(root, 'sitemap.xml')), 'sitemap.xml must not exist in demo mode');
-});
-
-test('NFR-DEMO-2: no real contact channels (no WhatsApp, tel: or mailto: links)', () => {
-  for (const f of [...pages, 'js/main.js']) {
-    const src = read(f);
-    for (const bad of ['wa.me', 'whatsapp.com', 'href="tel:', 'href="mailto:', 'window.open']) {
-      assert.ok(!src.includes(bad), `${f} contains ${bad}`);
-    }
-  }
-});
-
-test('FR-8: every price tab controls an existing panel, and fonts are self-hosted', () => {
-  const tabs = [...index.matchAll(/role="tab"[^>]*aria-controls="([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(tabs.length >= 4, 'expected at least 4 price tabs');
-  for (const id of tabs) assert.match(index, new RegExp(`id="${id}" role="tabpanel"`), `missing panel ${id}`);
-  const css = read('css/styles.css');
-  for (const [, url] of css.matchAll(/url\("\.\.\/([^"]+)"\)/g)) assert.ok(existsSync(join(root, url)), `missing font ${url}`);
-  assert.doesNotMatch(css + index, /fonts\.(googleapis|gstatic)\.com/, 'fonts must not load from Google');
 });
 
 // The hero ticket is rotated, so automated scanners can't sample its background
@@ -121,4 +96,82 @@ test('NFR-A11Y-2: claim ticket text meets WCAG AA contrast (checked from CSS tok
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
   assert.match(css, /\.ticket \{[^}]*background: var\(--orange\); color: var\(--ink\)/, 'ticket must use ink on orange');
   assert.ok(ratio(token('ink'), token('orange')) >= 4.5, `ink on orange is ${ratio(token('ink'), token('orange')).toFixed(2)}:1`);
+});
+
+test('NFR-COMP-1: a privacy notice exists in every language and is linked from its home page', () => {
+  for (const [lang, dir] of Object.entries(LANGS)) {
+    assert.ok(existsSync(join(root, dir, 'privacy.html')), `${lang}: privacy page missing`);
+    assert.match(read(`${dir}index.html`), /href="privacy.html"/, `${lang}: privacy link missing`);
+  }
+});
+
+test('internal links resolve to existing files or anchors', () => {
+  for (const p of pages) {
+    const html = read(p);
+    for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+      if (/^(https?:|mailto:|tel:)/.test(href)) continue;
+      if (href.startsWith('#')) {
+        assert.match(html, new RegExp(`id="${href.slice(1)}"`), `${p}: broken anchor ${href}`);
+        continue;
+      }
+      let target = href.startsWith('/freshfold-laundry/')
+        ? href.replace('/freshfold-laundry/', '')
+        : posix.normalize(posix.join(posix.dirname(p), href.split('#')[0]));
+      if (target === '.' || target === '' || target.endsWith('/')) target = posix.join(target === '.' ? '' : target, 'index.html');
+      assert.ok(existsSync(join(root, target)), `${p}: broken link ${href} (→ ${target})`);
+    }
+  }
+});
+
+test('NFR-DEMO-1: every page shows the demo banner and is hidden from search engines', () => {
+  for (const p of pages) {
+    const html = read(p);
+    assert.match(html, /class="demo-banner" role="note"><strong>[^<]{10,}<\/strong>/, `${p}: demo banner missing`);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${p}: noindex missing`);
+  }
+  assert.match(read('robots.txt'), /Disallow: \/\s*$/m, 'robots.txt must disallow all');
+  assert.ok(!existsSync(join(root, 'sitemap.xml')), 'sitemap.xml must not exist in demo mode');
+});
+
+test('NFR-DEMO-2: no real contact channels (no WhatsApp, tel: or mailto: links)', () => {
+  for (const f of [...pages, 'js/main.js']) {
+    const src = read(f);
+    for (const bad of ['wa.me', 'whatsapp.com', 'href="tel:', 'href="mailto:', 'window.open']) {
+      assert.ok(!src.includes(bad), `${f} contains ${bad}`);
+    }
+  }
+});
+
+test('I18N-1: Russian is the default at the root; each language has its own folder, lang and alternates', () => {
+  for (const [lang, dir] of Object.entries(LANGS)) {
+    for (const page of ['index.html', 'privacy.html']) {
+      const html = read(dir + page);
+      assert.match(html, new RegExp(`<html lang="${lang}">`), `${dir + page}: should be lang="${lang}"`);
+      for (const alt of ['ru', 'kk', 'en', 'x-default']) {
+        assert.match(html, new RegExp(`<link rel="alternate" hreflang="${alt}"`), `${dir + page}: missing hreflang ${alt}`);
+      }
+      assert.match(html, new RegExp(`hreflang="${lang}" lang="${lang}" aria-current="true"`), `${dir + page}: switcher must mark ${lang} as current`);
+    }
+  }
+});
+
+test('I18N-2: all languages have the same structure and price list', () => {
+  const shape = (html) => ({
+    ids: [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).join(','),
+    rows: (html.match(/<tr><th scope="row">/g) || []).length,
+    mods: (html.match(/<b class="(up|down)">/g) || []).length,
+  });
+  const [ru, ...others] = homes;
+  for (const o of others) assert.deepEqual(shape(o.html), shape(ru.html), `${o.file} differs from ${ru.file}`);
+});
+
+test('I18N-3: Russian and Kazakh dictionaries contain no untranslated English text', () => {
+  const en = dict('en');
+  for (const lang of ['ru', 'kk']) {
+    const d = dict(lang);
+    for (const [key, value] of Object.entries(d)) {
+      const plain = value.replace(/<[^>]+>|FreshFold|WhatsApp|GitHub Pages|QR|IP|cookie|demo@example\.com|BIN/g, '');
+      assert.ok(!(value === en[key] && /[a-z]{3}/i.test(plain)), `${lang}.json "${key}" is still English: ${value}`);
+    }
+  }
 });

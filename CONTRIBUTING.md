@@ -11,4 +11,5 @@
 - No inline scripts, styles or event handlers (the CSP forbids them).
 - No third-party scripts, fonts, trackers or embeds without updating the privacy notice and the CSP.
 - Every form control needs a `<label>`. Text must meet 4.5:1 contrast.
-- Keep the site free of a build step.
+- Don't edit generated pages in `site/`. Change `src/` and run `npm run build`.
+- Every text change must be made in all three dictionaries (`ru`, `kk`, `en`). The build fails if keys differ.
