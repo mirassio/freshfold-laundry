@@ -2,6 +2,13 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-25
+### Fixed
+- Kazakh text looked uneven. Three causes: (1) fonts were split by character set, so kerning was lost around ә ү ө and similar letters; (2) the heading fallback "Arial Narrow" lacks ә ү ң, so those letters appeared in wider Arial while fonts loaded; (3) right after a deploy, browsers could keep the old cached stylesheet. Now one font file per weight covers Latin and all Cyrillic, fallbacks are system fonts with Kazakh support, the heading font is preloaded, and CSS/JS URLs carry a content hash
+
+### Changed
+- Language switcher redesigned as a segmented control with a globe icon. The current language is shown in dark ink
+
 ## [1.2.0] - 2026-12-25
 ### Added
 - Russian (default, at the site root) and Kazakh (`/kk/`) versions. English moves to `/en/`

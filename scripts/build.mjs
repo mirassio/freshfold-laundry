@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = 'https://mirassio.github.io/freshfold-laundry/';
@@ -87,8 +88,14 @@ function render(templateName, lang) {
     pricePanels: pricePanels(lang),
   };
   const tpl = readFileSync(join(root, 'src/templates', templateName), 'utf8');
-  const out = tpl.replace(/\{\{([\w.:-]+)\}\}/g, (_, key) => {
+  const out = tpl.replace(/\{\{([\w.:\/-]+)\}\}/g, (_, key) => {
     if (key.startsWith('price:')) return formatPrice(key.slice(6), lang);
+    // Cache busting: a content hash in the URL, so a new page never pairs with an old cached stylesheet.
+    if (key.startsWith('asset:')) {
+      const file = key.slice(6);
+      const hash = createHash('sha256').update(readFileSync(join(root, 'site', file))).digest('hex').slice(0, 10);
+      return `${base}${file}?v=${hash}`;
+    }
     if (key in vars) return vars[key];
     if (key in dicts[lang]) return dicts[lang][key];
     throw new Error(`${templateName}: unknown placeholder {{${key}}} for ${lang}`);
