@@ -1,0 +1,36 @@
+# 03 — Test plan
+
+## Test levels
+| Level | Tool | When it runs | Gate |
+|---|---|---|---|
+| HTML validation | html-validate (recommended ruleset) | Every PR and push to `main` | Must pass |
+| Requirement checks | `node --test tests/` | Every PR and push to `main` | Must pass |
+| Accessibility (WCAG 2 AA) | pa11y-ci with axe + HTML_CodeSniffer | Every PR and push to `main` | Must pass |
+| Manual / exploratory | Checklist below | Before each release | Signed off in the release PR |
+
+Run locally:
+```bash
+npm ci
+npm test                      # html-validate + unit tests
+npm run serve & npm run test:a11y   # accessibility (needs Chrome)
+```
+
+## Manual test cases
+| ID | Steps | Expected |
+|---|---|---|
+| TC-01 | Open the site on desktop and mobile (Chrome, Safari, Firefox) | Layout is correct, nothing overflows horizontally |
+| TC-02 | Click each nav link | Page scrolls to the right section. The mobile menu closes |
+| TC-03 | Submit the form empty | Required fields are highlighted, the error is announced, focus moves to the first bad field |
+| TC-04 | Fill in valid data, tick consent, submit | An on-page preview shows every field. No network request, nothing opens |
+| TC-05 | Enter a phone number with letters | The phone field is marked invalid |
+| TC-06 | Narrow the window below 820 px, use the menu button | The menu opens and closes, `aria-expanded` updates |
+| TC-07 | Use the keyboard only (Tab / Shift+Tab / Enter) | All controls can be reached, the focus ring is visible, the skip link works |
+| TC-08 | Visit `/does-not-exist` | The styled 404 page appears |
+| TC-09 | DevTools → Application | No cookies or storage are set. Network shows only same-origin requests |
+| TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
+
+## Results, release 1.0.0
+- html-validate: 0 errors
+- Unit tests: 11/11 passed (including the demo safeguards)
+- pa11y-ci: 2/2 URLs, 0 errors
+- Manual: TC-01 (desktop Chrome, 390 px mobile viewport), TC-03, TC-06 and TC-10 checked locally with headless Chrome. Deployed-site checks (TC-08) are to be run after the first deploy

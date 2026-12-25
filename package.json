@@ -1,0 +1,22 @@
+{
+  "name": "freshfold-laundry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static marketing website for a dry cleaning & laundry business, hosted on GitHub Pages.",
+  "scripts": {
+    "lint:html": "html-validate \"site/**/*.html\"",
+    "test:unit": "node --test tests/",
+    "test:a11y": "pa11y-ci",
+    "serve": "http-server site -p 8080 -c-1",
+    "test": "npm run lint:html && npm run test:unit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "http-server": "^14.1.1",
+    "pa11y-ci": "^5.0.0",
+    "wait-on": "^9.5.1"
+  }
+}
