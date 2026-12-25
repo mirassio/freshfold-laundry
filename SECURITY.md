@@ -4,7 +4,19 @@
 Only the latest deployment of `main` is supported.
 
 ## Reporting a vulnerability
-Please **do not open a public issue**. Report it privately through GitHub: **Security → Report a vulnerability** on this repository. We aim to reply within 5 working days.
+Please **do not open a public issue**. Report it privately through GitHub's private vulnerability reporting:
+
+**https://github.com/mirassio/freshfold-laundry/security/advisories/new**
+
+Include the affected page or file, steps to reproduce, and the impact you expect. Reports are only visible to the maintainer.
+
+## Disclosure process
+1. **Acknowledgement** within 5 working days.
+2. **Assessment**: we confirm the issue and agree on severity with you within 10 working days.
+3. **Fix**: a fix is released as soon as practical, normally within 30 days for high or critical issues.
+4. **Disclosure**: we publish a GitHub security advisory once the fix is live, crediting you unless you prefer otherwise. Please keep the details private until then (coordinated disclosure, up to 90 days).
+
+In scope: this repository and the site at https://mirassio.github.io/freshfold-laundry/. Out of scope: GitHub's own infrastructure, and the fictional business details shown on the site.
 
 ## Security measures
 - A static site with no backend, database or stored personal data
