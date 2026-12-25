@@ -2,6 +2,23 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] - 2026-12-25
+### Fixed
+- Keyboard focus rings were hard to see (orange or sky at 1.2–2.3:1). They are now ink, or orange on the dark footer
+- The page scrolled sideways on 320 px screens (header, privacy heading, booking form select)
+- Invalid form fields no longer shift the layout when highlighted
+- Kazakh price tab label no longer wraps at 1280 px
+- Skip link hidden above the page instead of 999 px to the left
+
+### Changed
+- All colours go through tokens
+- Headings balance their lines
+- Benefit list uses check marks instead of dots
+- Buttons and tabs have a pressed state
+- One column gap across multi-column sections
+
+Audit tooling: [Hallmark](https://github.com/nutlope/hallmark) (MIT) sloplint and [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0) signs checklist.
+
 ## [1.5.0] - 2026-12-25
 ### Security
 - GitHub Actions pinned to full commit SHAs, and checkout no longer keeps the CI token on disk. A test enforces both

@@ -31,6 +31,12 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
 | TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
 
+## Results, release 1.6.0 (UI audit with Hallmark and unslop)
+- Hallmark `sloplint --render` (run from a reviewed clone, on a copy of the site): **77 FAIL → 10**. Fixed: focus rings at 1.2–2.3:1 (43 findings, missed by axe), sideways scroll at 320 px (menu button pushed off-screen, privacy heading with an unbreakable word, select box sized by its longest option), layout shift on invalid fields, colour literals outside tokens, Kazakh tab label wrapping at 1280 px, skip link hidden 999 px off-screen
+- Remaining FAILs reviewed and dismissed: dashes in Russian and Kazakh copy (correct punctuation there), a heading misread as an "eyebrow", word count of the booking form, Hallmark's own stamp comment
+- unslop signs checklist: "light slop", so polish only. Decorative green dots in the benefits list became check marks, and buttons got a pressed state
+- Unit tests 19/19, pa11y 6/6, no overflow at 320 px on any page
+
 ## Results, release 1.5.0 (security hardening)
 - `npm run audit`: passes with 10 allowlisted advisories (all through pa11y-ci → cheerio, dev-only). Shown to fail on an unlisted advisory, an expired review date and a new dependency path
 - Forcing patched versions with npm overrides was tested and rejected: cheerio failed with `adapter.isTag is not a function`

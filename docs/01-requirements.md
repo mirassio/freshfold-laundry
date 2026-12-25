@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | FreshFold dry cleaning & laundry website |
-| Version | 1.5.0 |
+| Version | 1.6.0 |
 | Status | Approved for release as a **student / educational demo** (fictional business) |
 | Date | 2026-12-25 |
 
@@ -43,6 +43,7 @@ An educational project: a marketing website for a **fictional** dry cleaning and
 | NFR-SEC-2 | Security | HTTPS only (GitHub Pages enforces it). Dependencies are watched by Dependabot | Repo settings |
 | NFR-PRIV-1 | Privacy | No cookies, analytics, storage or network calls. Personal data never leaves the browser | Unit test, code review |
 | NFR-COMP-1 | Compliance | A privacy notice that covers the Kazakhstan Law "On Personal Data and Its Protection", with explicit consent | Unit test, legal review (owner) |
+| NFR-A11Y-3 | Accessibility | Focus indicators have at least 3:1 contrast against their surroundings (ink on light surfaces, orange on the dark footer). No horizontal scrolling down to 320 px wide | NFR-A11Y-3 test, manual check at 320 px |
 | NFR-PERF-1 | Performance | No frameworks. Fonts are self-hosted, one file per weight. Page weight under 300 KB | Lighthouse CI budget, checked on every PR (1.3.0: 270–272 KB home pages, 200 KB privacy) |
 | NFR-I18N-1 | Localisation | Each language page sets the right `lang`, links its alternates with `hreflang`, and has the same structure and prices as the others | I18N-1, I18N-2 tests |
 | NFR-I18N-2 | Localisation | Russian and Kazakh contain no untranslated English. All languages share the same set of text keys (the build fails otherwise) | I18N-3 test, build script |
