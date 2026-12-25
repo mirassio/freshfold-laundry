@@ -4,12 +4,24 @@
 
 /* One file per weight with Latin + all Cyrillic (see scripts/subset_fonts.py): splitting by
    character set broke kerning between Kazakh letters and the rest of the alphabet.
-   Headings use font-display: optional (the font is preloaded): the condensed face is much narrower than
-   any fallback, so swapping it in late re-wrapped the hero heading and shifted the page (CLS 0.25 on CI). */
+   Size-adjusted fallbacks (scripts/fallback_metrics.py) match Fira's width, so text wraps the same before
+   and after the swap: unadjusted fallbacks re-wrapped text and shifted the page (CLS up to 0.35). */
 @font-face { font-family: "Fira Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-400.woff2") format("woff2"); }
 @font-face { font-family: "Fira Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-600.woff2") format("woff2"); }
-@font-face { font-family: "Fira Sans Condensed"; font-weight: 600; font-style: normal; font-display: optional; src: url("../fonts/fira-sans-condensed-600.woff2") format("woff2"); }
-@font-face { font-family: "Fira Sans Condensed"; font-weight: 700; font-style: normal; font-display: optional; src: url("../fonts/fira-sans-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/fira-sans-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Segoe"; font-weight: 400; src: local("Segoe UI"); size-adjust: 102.9%; ascent-override: 90.9%; descent-override: 25.8%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"); size-adjust: 100.3%; ascent-override: 93.2%; descent-override: 26.4%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans DejaVu"; font-weight: 400; src: local("DejaVu Sans"), local("DejaVuSans"); size-adjust: 88.6%; ascent-override: 105.6%; descent-override: 29.9%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Segoe"; font-weight: 600; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"); size-adjust: 99.7%; ascent-override: 93.8%; descent-override: 26.6%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Roboto"; font-weight: 600; src: local("Roboto Medium"), local("Roboto-Medium"); size-adjust: 99.6%; ascent-override: 93.9%; descent-override: 26.6%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans DejaVu"; font-weight: 600; src: local("DejaVu Sans Bold"), local("DejaVuSans-Bold"); size-adjust: 80.0%; ascent-override: 116.9%; descent-override: 33.1%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Condensed Segoe"; font-weight: 600; src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"); size-adjust: 90.5%; ascent-override: 103.4%; descent-override: 29.3%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Condensed Roboto"; font-weight: 600; src: local("Roboto Medium"), local("Roboto-Medium"); size-adjust: 90.4%; ascent-override: 103.4%; descent-override: 29.3%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Condensed DejaVu"; font-weight: 600; src: local("DejaVu Sans Condensed Bold"), local("DejaVuSansCondensed-Bold"); size-adjust: 80.7%; ascent-override: 115.9%; descent-override: 32.8%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Condensed Segoe"; font-weight: 700; src: local("Segoe UI Bold"), local("SegoeUI-Bold"); size-adjust: 87.1%; ascent-override: 107.4%; descent-override: 30.4%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Condensed Roboto"; font-weight: 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 90.0%; ascent-override: 103.9%; descent-override: 29.5%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fira Sans Condensed DejaVu"; font-weight: 700; src: local("DejaVu Sans Condensed Bold"), local("DejaVuSansCondensed-Bold"); size-adjust: 80.8%; ascent-override: 115.6%; descent-override: 32.8%; line-gap-override: 0.0%; }
 
 :root {
   --ink: #0e3440;          /* text, buttons */
@@ -25,8 +37,8 @@
   --field: #5a8d9a;        /* form borders, 3:1 on white */
   --white: #fff;
 
-  --display: "Fira Sans Condensed", system-ui, "Segoe UI", Roboto, sans-serif;
-  --body: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Fira Sans Condensed", "Fira Sans Condensed Segoe", "Fira Sans Condensed Roboto", "Fira Sans Condensed DejaVu", system-ui, sans-serif;
+  --body: "Fira Sans", "Fira Sans Segoe", "Fira Sans Roboto", "Fira Sans DejaVu", system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
