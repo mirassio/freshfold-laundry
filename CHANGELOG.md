@@ -2,6 +2,15 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-25
+### Added
+- Booking form: required fields are marked with *, with a note at the top. Each invalid field shows its own message (linked for screen readers), which disappears as soon as the field is fixed. The summary near the button no longer repeats the consent message
+
+### Fixed
+- The phone format was never checked: browsers compile `pattern` with the regex `v` flag, where the old pattern was invalid and therefore ignored
+- The earliest pickup date was computed in UTC, so in Kazakhstan it allowed yesterday until 05:00
+- Touch targets raised to 44 px: menu button (was 29 px tall), language links (42×36), FAQ questions (27 px). Consent checkbox enlarged to 24 px
+
 ## [1.3.0] - 2026-12-25
 ### Added
 - CI quality gates: Stylelint for CSS, Lighthouse CI (score thresholds, 300 KB page budget, no third-party requests; reports kept as a build artifact, not uploaded anywhere) and a lychee link check with anchor checking, run against the site served at its production path

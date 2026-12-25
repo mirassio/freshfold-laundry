@@ -174,19 +174,23 @@
           <p class="note">{{order.note}}</p>
         </div>
         <form id="order-form" class="order-form" action="#order" method="get" novalidate
-              data-greeting="{{form.greeting}}" data-error="{{form.error}}" data-error-consent="{{form.errorConsent}}">
+              data-greeting="{{form.greeting}}" data-error="{{form.error}}">
+          <p class="form-note field-full">{{form.requiredNote}}</p>
           <div class="field">
-            <label for="name">{{form.name}}</label>
-            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" data-msg="{{msg.name}}">
+            <label for="name">{{form.name}} <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="name-error" data-msg="{{msg.name}}">
+            <p id="name-error" class="field-error" hidden>{{form.errName}}</p>
           </div>
           <div class="field">
-            <label for="phone">{{form.phone}}</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" pattern="[+0-9 ()\-]{7,20}" aria-describedby="phone-hint" data-msg="{{msg.phone}}">
+            <label for="phone">{{form.phone}} <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" pattern="[0-9+ \(\)\-]{7,20}" aria-describedby="phone-hint phone-error" data-msg="{{msg.phone}}">
             <small id="phone-hint">{{form.phoneHint}}</small>
+            <p id="phone-error" class="field-error" hidden>{{form.errPhone}}</p>
           </div>
           <div class="field">
-            <label for="address">{{form.address}}</label>
-            <input id="address" name="address" type="text" autocomplete="address-line1" required maxlength="160" data-msg="{{msg.address}}">
+            <label for="address">{{form.address}} <span class="req" aria-hidden="true">*</span></label>
+            <input id="address" name="address" type="text" autocomplete="address-line1" required maxlength="160" aria-describedby="address-error" data-msg="{{msg.address}}">
+            <p id="address-error" class="field-error" hidden>{{form.errAddress}}</p>
           </div>
           <div class="field">
             <label for="service">{{form.service}}</label>
@@ -215,8 +219,9 @@
             <textarea id="notes" name="notes" rows="3" maxlength="500" data-msg="{{msg.notes}}"></textarea>
           </div>
           <div class="field field-full field-check">
-            <input id="consent" name="consent" type="checkbox" required>
-            <label for="consent">{{form.consentBefore}}<a href="privacy.html">{{form.consentLink}}</a>{{form.consentAfter}}</label>
+            <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+            <label for="consent">{{form.consentBefore}}<a href="privacy.html">{{form.consentLink}}</a>{{form.consentAfter}} <span class="req" aria-hidden="true">*</span></label>
+            <p id="consent-error" class="field-error" hidden>{{form.errConsent}}</p>
           </div>
           <p id="form-error" class="form-error" role="alert" hidden></p>
           <button class="btn btn-ink field-full" type="submit">{{form.submit}}</button>

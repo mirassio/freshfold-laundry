@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | FreshFold dry cleaning & laundry website |
-| Version | 1.3.0 |
+| Version | 1.4.0 |
 | Status | Approved for release as a **student / educational demo** (fictional business) |
 | Date | 2026-12-25 |
 
@@ -30,14 +30,14 @@ An educational project: a marketing website for a **fictional** dry cleaning and
 | FR-8 | Price categories are tabs that work with mouse and keyboard (arrow keys, Home, End). Without JavaScript, every category is shown | FR-8 test, manual test TC-11 |
 | FR-3 | The order form collects name, phone, address and service, and requires consent | FR-3 test, manual test TC-03 |
 | FR-4 | Every form control has a visible label | FR-4 test, pa11y |
-| FR-5 | Submitting a valid form shows an on-page preview of the order message and sends nothing (demo mode) | Manual test TC-04, NFR-DEMO-2 test |
+| FR-5 | Submitting a valid form shows an on-page preview of the order message and sends nothing (demo mode). Required fields are marked with *. Each invalid field shows its own message, linked with `aria-describedby`, which clears as soon as the field is corrected. The phone format is actually enforced | Manual test TC-04, FR-5 test, NFR-DEMO-2 test |
 | FR-6 | Submitting an invalid form highlights the bad fields and shows an error message that is announced to screen readers | Manual test TC-05 |
 | FR-7 | Navigation collapses into a menu button on screens narrower than 820 px | Manual test TC-06 |
 
 ## 5. Non-functional requirements
 | ID | Category | Requirement | Verified by |
 |---|---|---|---|
-| NFR-A11Y-1 | Accessibility | Meets WCAG 2.1 AA (contrast, labels, landmarks, keyboard use, skip link, reduced motion) | pa11y-ci (axe + HTML_CodeSniffer) in CI |
+| NFR-A11Y-1 | Accessibility | Meets WCAG 2.1 AA (contrast, labels, landmarks, keyboard use, skip link, reduced motion). Touch targets are at least 44 × 44 px (menu button, language switcher, FAQ questions), and the checkbox is 24 px with its whole label clickable | pa11y-ci (axe + HTML_CodeSniffer) in CI |
 | NFR-A11Y-2 | Accessibility | Text on the rotated hero ticket meets 4.5:1 contrast. Scanners can't sample a rotated background, so this is checked from the CSS colour tokens | NFR-A11Y-2 test |
 | NFR-SEC-1 | Security | A Content-Security-Policy on every page, no third-party scripts or styles, no inline JS | Unit test, html-validate |
 | NFR-SEC-2 | Security | HTTPS only (GitHub Pages enforces it). Dependencies are watched by Dependabot | Repo settings |

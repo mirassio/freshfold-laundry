@@ -186,3 +186,16 @@ test('NFR-I18N-3: one font file per weight covers Latin and all Kazakh letters; 
     assert.match(html, /src="(\.\.\/)?js\/main\.js\?v=[0-9a-f]{10}"/, `${file}: script URL not cache-busted`);
   }
 });
+
+test('FR-5: form patterns compile in browsers (v flag); every required field has its own linked error message', () => {
+  for (const { file, html } of homes) {
+    for (const [, pattern] of html.matchAll(/pattern="([^"]+)"/g)) {
+      assert.doesNotThrow(() => new RegExp(`^(?:${pattern})$`, 'v'), `${file}: pattern ${pattern} is invalid, so browsers ignore it`);
+    }
+    for (const [tag] of html.matchAll(/<(?:input|select|textarea)\b[^>]*\brequired\b[^>]*>/g)) {
+      const id = tag.match(/\bid="([^"]+)"/)[1];
+      assert.match(tag, new RegExp(`aria-describedby="[^"]*\\b${id}-error\\b`), `${file}: #${id} not linked to its error`);
+      assert.match(html, new RegExp(`<p id="${id}-error" class="field-error" hidden>[^<]+</p>`), `${file}: #${id}-error missing`);
+    }
+  }
+});

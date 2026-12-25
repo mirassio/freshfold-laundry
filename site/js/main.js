@@ -57,7 +57,11 @@
   if (!form) return;
   var errorBox = document.getElementById('form-error');
   var dateInput = document.getElementById('date');
-  if (dateInput) dateInput.min = new Date().toISOString().slice(0, 10);
+  // Local date, not UTC: in Kazakhstan (UTC+5) toISOString() still gives yesterday until 05:00.
+  if (dateInput) {
+    var now = new Date();
+    dateInput.min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+  }
 
   function val(name) {
     var el = form.elements.namedItem(name);
@@ -69,18 +73,34 @@
     return String(value || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
   }
 
+  // Marks one field valid or invalid and shows its own error message (linked via aria-describedby).
+  function check(el) {
+    var ok = el.checkValidity() && (el.type === 'checkbox' || !el.required || clean(el.value) !== '');
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    var msg = document.getElementById(el.id + '-error');
+    if (msg) msg.hidden = ok;
+    return ok;
+  }
+
+  // Once a field has been flagged, re-check it as the user fixes it.
+  form.addEventListener('input', function (e) {
+    if (e.target.getAttribute('aria-invalid') === 'true') check(e.target);
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.getAttribute('aria-invalid') === 'true') check(e.target);
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var invalid = [];
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.willValidate || el.tagName === 'BUTTON') return;
-      var ok = el.checkValidity() && (el.type === 'checkbox' || !el.required || clean(el.value) !== '');
-      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok) invalid.push(el);
+      if (!check(el)) invalid.push(el);
     });
 
     if (invalid.length) {
-      errorBox.textContent = val('consent') ? form.dataset.error : form.dataset.errorConsent;
+      // Summary near the button; each field also shows its own message.
+      errorBox.textContent = form.dataset.error;
       errorBox.hidden = false;
       invalid[0].focus();
       return;

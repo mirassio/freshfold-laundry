@@ -31,6 +31,11 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
 | TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
 
+## Results, release 1.4.0 (UI/UX review)
+- Audit at 375 px: tap targets measured. Menu button 45×29, language links 42×36 and FAQ questions 27 px tall were raised to 44 px. No text under 14 px, inputs 17 px (no iOS zoom on focus), visible focus on every element, no horizontal scroll
+- Form: submitting "12" as the phone number is now rejected. The old pattern was invalid under the regex `v` flag that browsers use, so it was silently ignored. Field errors appear and clear as the user types. Covered by the FR-5 test
+- Unit tests 17/17, pa11y 6/6, Stylelint clean
+
 ## Results, release 1.3.0
 - Stylelint: 0 problems (auto-fixed to modern colour notation; classic media queries kept for Safari before 16.4)
 - Lighthouse in CI (Linux, median of 3 runs, 4 pages): performance 100, accessibility 100, best practices 100, CLS 0 (was 0.19–0.35 before the fallback fix); 0 third-party requests. Overall SEO score is lower by design (noindex), so the individual SEO audits are asserted instead

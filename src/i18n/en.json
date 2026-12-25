@@ -4,7 +4,6 @@
   "skip": "Skip to content",
   "banner": "<strong>Student project — not a real business.</strong> FreshFold is fictional. No orders are taken and the contact details are not real.",
   "lang.label": "Site language",
-
   "nav.homeLabel": "FreshFold home",
   "nav.menu": "Menu",
   "nav.label": "Main",
@@ -14,13 +13,11 @@
   "nav.faq": "FAQ",
   "nav.contact": "Contact",
   "nav.book": "Book a pickup",
-
   "hero.title1": "Bring it in Monday.",
   "hero.title2": "Wear it Wednesday.",
   "hero.lead": "Dry cleaning, laundry and pressing for clothes and home textiles. A courier collects from your door and brings everything back pressed and packed.",
   "hero.book": "Book a pickup",
   "hero.prices": "See prices",
-
   "ticket.no": "No. 0427",
   "ticket.title": "Ready in",
   "ticket.t1": "2 days",
@@ -30,7 +27,6 @@
   "ticket.t3": "4 hours",
   "ticket.t3d": "Urgent, +100%",
   "ticket.foot": "Courier delivery 600 ₸, free on orders from 10,000 ₸",
-
   "services.title": "What we clean",
   "services.intro": "Everyday clothes, special-occasion pieces and the bulky things that don't fit in a home machine.",
   "services.s1": "Dry cleaning",
@@ -45,13 +41,11 @@
   "services.s5d": "Duvets, pillows, throws, curtains, tulle and sofa covers.",
   "services.s6": "Pickup and delivery",
   "services.s6d": "To your home or office. Items come back on hangers, in sealed bags.",
-
   "prices.title": "Prices",
   "prices.intro": "Prices are for one item, in tenge, for private customers. We confirm the final price when we inspect your things, before any work starts.",
   "prices.tabsLabel": "Price categories",
   "prices.colItem": "Item",
   "prices.colPrice": "Price",
-
   "cat.tops.tab": "Tops",
   "cat.tops.title": "Tops",
   "cat.bottoms.tab": "Trousers and skirts",
@@ -64,7 +58,6 @@
   "cat.home.title": "Home textiles",
   "cat.acc.tab": "Accessories",
   "cat.acc.title": "Accessories and covers",
-
   "item.shirt": "Shirt or blouse",
   "item.blouseSilk": "Blouse in silk or linen",
   "item.tshirt": "T-shirt, polo or top",
@@ -113,7 +106,6 @@
   "item.armchair": "Armchair cover",
   "item.sofa": "Sofa cover",
   "item.carSeats": "Car seat covers, full set",
-
   "mods.title": "Adjustments",
   "mods.intro": "Added to or taken off the item price.",
   "mods.kids": "Children's clothes",
@@ -125,7 +117,6 @@
   "mods.urgent": "Urgent, ready in 4 hours",
   "mods.stain": "Stain treatment",
   "mods.stainPrice": "from 450 ₸",
-
   "why.title": "Why people trust us with their clothes",
   "why.r1": "Experienced staff",
   "why.r1d": "Everyone at the counter and in the workshop has years of garment care behind them.",
@@ -138,7 +129,6 @@
   "why.tick3": "Clothes come back smelling clean, not of chemicals.",
   "why.tick4": "Garments are pressed by hand or shaped on a steam mannequin.",
   "why.tick5": "Everything is packed in sealed bags, so it arrives as it left us.",
-
   "how.title": "How it works",
   "how.s1": "Book",
   "how.s1d": "Send your order through the form below.",
@@ -148,17 +138,19 @@
   "how.s3d": "Each item is inspected, cleaned and pressed.",
   "how.s4": "We deliver",
   "how.s4d": "Everything comes back on hangers or folded, in sealed bags.",
-
   "order.title": "Book a pickup",
   "order.demo": "<strong>This is a demo form.</strong> The button shows a preview of your order message. Nothing is sent or stored.",
   "order.note": "On a real site, this form would pass the order to the business, for example by WhatsApp.",
-
   "form.greeting": "Hello FreshFold! I would like to book a pickup.",
   "form.error": "Please check the highlighted fields.",
-  "form.errorConsent": "Please check the highlighted fields and tick the consent box.",
   "form.name": "Your name",
   "form.phone": "Phone",
   "form.phoneHint": "For example +7 701 123 45 67",
+  "form.requiredNote": "Fields marked * are required.",
+  "form.errName": "Enter your name.",
+  "form.errPhone": "Enter a phone number, for example +7 701 123 45 67.",
+  "form.errAddress": "Enter the pickup address.",
+  "form.errConsent": "Tick the box to agree to data processing.",
   "form.address": "Pickup address",
   "form.service": "Service",
   "form.service1": "Dry cleaning",
@@ -177,7 +169,6 @@
   "form.consentAfter": ".",
   "form.submit": "Preview order (demo)",
   "form.previewTitle": "<strong>Demo only. Nothing was sent.</strong> A real site would deliver this message:",
-
   "msg.name": "Name",
   "msg.phone": "Phone",
   "msg.address": "Address",
@@ -185,7 +176,6 @@
   "msg.speed": "Turnaround",
   "msg.date": "Pickup date",
   "msg.notes": "Notes",
-
   "faq.title": "Questions",
   "faq.q1": "How long does cleaning take?",
   "faq.a1": "Two days as standard. Express orders are ready the same day for 30% extra, and urgent orders in 4 hours for double the price. Fur, sheepskin and wedding dresses can take longer.",
@@ -197,7 +187,6 @@
   "faq.a4": "By card, transfer or QR code when your order is delivered or collected.",
   "faq.q5": "Are my things insured?",
   "faq.a5": "Every item is tagged and logged when we receive it, and is covered while it is with us.",
-
   "contact.title": "Find us",
   "contact.company": "FreshFold Dry Cleaning",
   "contact.address": "1 Demo Street, Fictional City",
@@ -206,10 +195,8 @@
   "contact.weekdays": "Monday to Friday",
   "contact.saturday": "Saturday",
   "contact.sunday": "Sunday",
-
   "footer.text": "FreshFold is a fictional business, made for a student web development project.",
   "footer.privacy": "Privacy notice",
-
   "privacy.metaTitle": "Privacy notice — FreshFold",
   "privacy.metaDescription": "How FreshFold handles your personal data.",
   "privacy.title": "Privacy notice",
