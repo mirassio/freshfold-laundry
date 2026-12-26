@@ -13,7 +13,7 @@ A fictional dry-cleaning site built as a student SDLC project: static HTML, CSS 
 - Kazakh text was written by the developer and still needs a native-speaker review (backlog BL-7). Don't present it as reviewed.
 
 ## Rules that must hold
-- **Demo safeguards (NFR-DEMO-1/2):** the "student project, not a real business" banner on every page; `noindex` plus `robots.txt` `Disallow: /`; no `tel:`, `mailto:` or `wa.me` links; fictional contacts only (+7 (000) 000-00-00, demo@example.com); the form shows an on-page preview and never sends anything.
+- **Demo safeguards (NFR-DEMO-1/2):** a "fictional business, student project" notice on every page (the footer; a note on the 404 page); `noindex` plus `robots.txt` `Disallow: /`; no `tel:`, `mailto:` or `wa.me` links; fictional contacts only (+7 (000) 000-00-00, demo@example.com); the form shows an on-page preview and never sends anything.
 - **CSP in a meta tag:** no inline scripts, styles or event handlers, and no third-party requests (fonts are self-hosted). No cookies, storage or network calls in JS.
 - **Accessibility:** WCAG 2 AA, 4.5:1 text contrast, a `<label>` for every control, visible focus, reduced motion respected.
 - **Fonts:** one WOFF2 per weight with Latin and all Cyrillic, built by `scripts/subset_fonts.py`. Don't split fonts by `unicode-range`: kerning breaks for the Kazakh letters ә ғ қ ң ө ұ ү һ і. Keep `font-display: swap` with the size-adjusted fallbacks from `scripts/fallback_metrics.py`. They keep layout shift at 0. `optional` was tried and rejected because slow first visits never got Fira.

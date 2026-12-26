@@ -29,7 +29,7 @@ npm run serve & npm run test:a11y   # accessibility (needs Chrome)
 | TC-09 | DevTools → Application | No cookies or storage are set. Network shows only same-origin requests |
 | TC-12 | On each page, use the language switcher (Рус / Қаз / Eng), on the home page and the privacy notice | The same page opens in the chosen language. The current language is highlighted. The form errors and preview appear in that language |
 | TC-11 | Prices: click each tab, then use the arrow keys, Home and End. Reload with JavaScript off | The right table shows and focus follows. With JS off, all six tables show and the tabs are hidden |
-| TC-10 | Open every page | The yellow "Student project, not a real business" banner is visible at the top |
+| TC-10 | Open every page | The footer (or, on the 404 page, a note) says FreshFold is fictional and a student project |
 
 ## Results, release 1.6.0 (UI audit with Hallmark and unslop)
 - Hallmark `sloplint --render` (run from a reviewed clone, on a copy of the site): **77 FAIL → 10**. Fixed: focus rings at 1.2–2.3:1 (43 findings, missed by axe), sideways scroll at 320 px (menu button pushed off-screen, privacy heading with an unbreakable word, select box sized by its longest option), layout shift on invalid fields, colour literals outside tokens, Kazakh tab label wrapping at 1280 px, skip link hidden 999 px off-screen

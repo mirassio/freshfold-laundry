@@ -7,7 +7,7 @@
 
 An **educational project**: a fast, accessible static website for a **fictional** dry cleaning and laundry business, built with a full SDLC (requirements, design, tests, CI/CD). It has services, a price list in tenge, a pickup form (demo preview only), an FAQ and opening hours. It is hosted for free on GitHub Pages.
 
-> ⚠️ **FreshFold is not a real business.** Every page carries a demo banner, is excluded from search engines, and has no working contact channels. CI enforces this. See [docs/04](docs/04-deployment-and-operations.md) for how a real business could adapt it.
+> ⚠️ **FreshFold is not a real business.** Every page says it is a fictional business, is excluded from search engines, and has no working contact channels. CI enforces this. See [docs/04](docs/04-deployment-and-operations.md) for how a real business could adapt it.
 
 **Languages:** Russian (default) · [Қазақша](https://mirassio.github.io/freshfold-laundry/kk/) · [English](https://mirassio.github.io/freshfold-laundry/en/)
 
