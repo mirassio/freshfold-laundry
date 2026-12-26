@@ -2,6 +2,13 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] - 2026-12-27
+### Removed
+- The yellow demo banner at the top of every page. Every page still says the business is fictional: in the footer, and in a note on the 404 page. CI checks this
+
+### Changed
+- Small gap between the language buttons (4 px)
+
 ## [1.6.1] - 2026-12-25
 ### Changed
 - Language switcher order is now Қаз, Рус, Eng (Kazakh first). Russian is still the default at the site root

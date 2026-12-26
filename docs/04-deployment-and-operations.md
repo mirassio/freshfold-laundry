@@ -45,7 +45,7 @@ Pick one:
 The site is in **demo mode**: it is for a fictional business, and CI (NFR-DEMO-1/2) stops anyone from removing the safeguards by accident. To adapt it for a real business that you own or represent:
 - [ ] Replace the fictional name, address, phone and email with the real ones
 - [ ] Re-enable the WhatsApp hand-off in `js/main.js` and restore `tel:` / `mailto:` links
-- [ ] Remove the demo banner and `noindex`, restore `robots.txt` and add a `sitemap.xml`
+- [ ] Remove the fictional-business notice and `noindex`, restore `robots.txt` and add a `sitemap.xml`
 - [ ] Update NFR-DEMO-1/2 and their tests in a reviewed PR
 - [ ] Get the privacy notice reviewed by a lawyer and add the legal entity name and BIN
 - [ ] Confirm the prices

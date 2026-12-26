@@ -123,10 +123,10 @@ test('internal links resolve to existing files or anchors', () => {
   }
 });
 
-test('NFR-DEMO-1: every page shows the demo banner and is hidden from search engines', () => {
+test('NFR-DEMO-1: every page says it is a student project and is hidden from search engines', () => {
   for (const p of pages) {
     const html = read(p);
-    assert.match(html, /class="demo-banner" role="note"><strong>[^<]{10,}<\/strong>/, `${p}: demo banner missing`);
+    assert.match(html, p === '404.html' ? /class="demo-note">[^<]{10,}/ : /<footer class="site-footer">[\s\S]*?(вымышленная|ойдан шығарылған|fictional)[\s\S]*?<\/footer>/, `${p}: student-project notice missing`);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${p}: noindex missing`);
   }
   assert.match(read('robots.txt'), /Disallow: \/\s*$/m, 'robots.txt must disallow all');
